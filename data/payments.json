@@ -1,0 +1,12 @@
+[
+  {
+    "id": "TX1001",
+    "amount": 1500,
+    "status": "SUCCESS"
+  },
+  {
+    "id": "TX1002",
+    "amount": 2500,
+    "status": "FAILED"
+  }
+]
