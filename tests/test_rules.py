@@ -12,10 +12,7 @@ def test_lowercase_failed():
     assert is_failed("failed") is True
 
 def test_lowercase_failed_with_space():
-    assert is_failed("Failed ") is True;
-
-def test_none_status():
-    assert is_failed(None) is False
+    assert is_failed("Failed ") is True
 
 def test_none_status_is_rejected():
     with pytest.raises(ValueError):
