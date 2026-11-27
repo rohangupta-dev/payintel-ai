@@ -47,7 +47,7 @@ def main() -> None:
         print("PayIntel: ", end="", flush=True)
         full = None
         for chunk in model.stream(messages):  # streaming: print each piece as it arrives
-            print(chunk.content, end="", flush=True)
+            print(chunk.text, end="", flush=True)  # .text skips reasoning signatures
             full = chunk if full is None else full + chunk  # chunks add up to one message
         print()
 
@@ -57,7 +57,7 @@ def main() -> None:
             f" | output tokens: {usage.get('output_tokens', '?')}]\n"
         )
 
-        history += [HumanMessage(question), AIMessage(full.content if full else "")]
+        history += [HumanMessage(question), AIMessage(full.text if full else "")]
 
 
 if __name__ == "__main__":

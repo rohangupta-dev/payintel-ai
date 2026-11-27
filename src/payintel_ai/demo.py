@@ -17,7 +17,7 @@ def demo_basic() -> None:
     """Step 1: a single LLM call, showing what comes back besides the text."""
     model = get_chat_model()
     response = model.invoke("In two sentences, what is an ISO 20022 pacs.008 message?")
-    print("Answer:", response.content)
+    print("Answer:", response.text)  # .text = just the words; .content can be a list of blocks
     print("Token usage:", response.usage_metadata)  # what you are billed on
     print("Finish reason:", response.response_metadata.get("finish_reason"))  # STOP vs length
 

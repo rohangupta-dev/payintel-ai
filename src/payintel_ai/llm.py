@@ -6,6 +6,7 @@ with_structured_output), so swapping provider is one setting, not a code change.
 """
 
 import os
+import warnings
 
 from dotenv import load_dotenv
 from langchain_core.language_models.chat_models import BaseChatModel
@@ -14,6 +15,11 @@ from langchain_core.language_models.chat_models import BaseChatModel
 # override it in .env with GEMINI_MODEL=... if this one is retired.
 DEFAULT_GEMINI_MODEL = "gemini-3.6-flash"
 DEFAULT_OLLAMA_MODEL = "llama3.2"
+
+# Reasoning models (like gemini-3.6-flash) use fixed sampling and ignore temperature.
+# LangChain warns on every call; we know, so silence just that one warning.
+# Consistency comes from structured outputs + evals, not from temperature.
+warnings.filterwarnings("ignore", message=".*uses fixed sampling defaults.*")
 
 
 def get_chat_model(provider: str | None = None, temperature: float = 0.0) -> BaseChatModel:
