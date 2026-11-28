@@ -83,6 +83,9 @@ REPORT_PROMPT = ChatPromptTemplate.from_messages(
         ("system", "Write the investigation report for {transaction_id} using only the evidence in the conversation. "
                    "Cite sources in evidence. Follow the customer communication guidelines. {feedback}"),
         ("placeholder", "{messages}"),
+        # Many models (Gemini included) reject a request whose last turn is the model's own
+        # message ("prefilling"), so the conversation always ends with a user turn.
+        ("user", "Write the investigation report for {transaction_id} now."),
     ]
 )
 
@@ -118,8 +121,13 @@ def build_graph(model, checkpointer=None, review_model=None):
         feedback = ""
         if state.get("review") and not state["review"]["approved"]:
             feedback = "A compliance reviewer rejected the previous draft. Fix these issues: " + "; ".join(state["review"]["issues"])
+        messages = list(state["messages"])
+        # If the step limit stopped the loop mid-way, the last message holds tool calls that
+        # never got results; providers reject unanswered tool calls, so drop it.
+        if messages and isinstance(messages[-1], AIMessage) and messages[-1].tool_calls:
+            messages = messages[:-1]
         chain = REPORT_PROMPT | model.with_structured_output(InvestigationReport)
-        report = chain.invoke({"transaction_id": state["transaction_id"], "feedback": feedback, "messages": state["messages"]})
+        report = chain.invoke({"transaction_id": state["transaction_id"], "feedback": feedback, "messages": messages})
         return {"report": report.model_dump()}
 
     def compliance_review(state: InvestigationState) -> dict:
