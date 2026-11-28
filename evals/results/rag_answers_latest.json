@@ -1,0 +1,69 @@
+{
+  "averages": {
+    "faithfulness": 5.0,
+    "relevance": 5.0,
+    "correctness": 4.857142857142857
+  },
+  "cases": [
+    {
+      "id": "e1045-resend",
+      "faithfulness": 5,
+      "relevance": 5,
+      "correctness": 5,
+      "reasoning": "The answer accurately reflects the sources and the reference answer by stating that E1045 is an unknown status and outlining the exact conditions under which a resend is permitted.",
+      "answer": "No, E1045 indicates an acknowledgement timeout where the outcome is unknown, not that the payment failed [3]. You must never resend a payment until you have confirmed with the clearing system that it did not settle [1]. A manual resend is only permitted if the clearing system confirms it did not settle, the original payment is cancelled in the payment hub, and a second person approves the resend [2]."
+    },
+    {
+      "id": "rjct",
+      "faithfulness": 5,
+      "relevance": 5,
+      "correctness": 5,
+      "reasoning": "The answer accurately and directly explains that RJCT means rejected in a pacs.002 message, citing the provided sources and matching the reference answer.",
+      "answer": "In a pacs.002 status report, RJCT means rejected [1]. A reason code explains the rejection, such as AC04 for a closed account or AM04 for insufficient funds [1]."
+    },
+    {
+      "id": "recall",
+      "faithfulness": 5,
+      "relevance": 5,
+      "correctness": 4,
+      "reasoning": "The answer is fully supported by the sources and directly addresses the question using the correct camt.056 message, though it omits the subsequent pacs.004 return mentioned in the reference answer.",
+      "answer": "To get back a payment sent to the wrong beneficiary, send a camt.056 recall request to the receiving bank asking them to cancel or return the payment [1]. Note that the receiving bank is not obliged to accept the recall and requires the beneficiary's consent if the funds have already been credited [1]."
+    },
+    {
+      "id": "march-root-cause",
+      "faithfulness": 5,
+      "relevance": 5,
+      "correctness": 5,
+      "reasoning": "The answer directly and accurately answers the question using only the provided sources without any hallucinations.",
+      "answer": "The March 2026 clearing timeouts were caused by an expired TLS certificate on the clearing gateway's response channel [1]. This caused the gateway to reject connections carrying pacs.002 status reports, so the payment hub never received acknowledgements while outgoing pacs.008 messages continued to flow normally [1]."
+    },
+    {
+      "id": "batch-cutoff",
+      "faithfulness": 5,
+      "relevance": 5,
+      "correctness": 5,
+      "reasoning": "The answer accurately states the cut-off time for domestic batch payments based on the sources, citing the correct time and settlement rules.",
+      "answer": "The cut-off time for domestic batch payments is 15:30 Oslo time (CET/CEST) on a business day [1], [3]. Payments submitted after 15:30 settle on the next business day [1]."
+    },
+    {
+      "id": "sanctions-customer",
+      "faithfulness": 5,
+      "relevance": 5,
+      "correctness": 5,
+      "reasoning": "The answer accurately uses the exact communication template and correctly follows the rules against mentioning sanctions or AML, matching both the sources and the reference answer.",
+      "answer": "Tell the customer: \"Your payment is under routine review, which is normally completed within 4 business hours. We'll contact you if we need anything from you.\" [1] Never mention that the payment is under sanctions or AML review, or any suspicion of money laundering, as this can be illegal tipping-off [1] [2]."
+    },
+    {
+      "id": "auto-retries",
+      "faithfulness": 5,
+      "relevance": 5,
+      "correctness": 5,
+      "reasoning": "The answer accurately and completely states the retry duration and condition based on the sources, aligning fully with the reference answer.",
+      "answer": "The payment hub retries automatically for up to 2 hours or 5 attempts, whichever comes first [1], [2]. After that time, the payment is rejected and returned to the payer [1]."
+    },
+    {
+      "id": "out-of-scope",
+      "declined_correctly": true
+    }
+  ]
+}

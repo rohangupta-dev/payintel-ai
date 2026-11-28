@@ -1,0 +1,81 @@
+[
+  {
+    "id": "tx1002-timeout-settled",
+    "passed": true,
+    "problems": [],
+    "trajectory": [
+      "get_transaction",
+      "check_clearing_status",
+      "search_knowledge_base",
+      "recall_past_investigations",
+      "explore_knowledge_graph",
+      "explore_knowledge_graph"
+    ],
+    "approvals_requested": 0,
+    "trace": {
+      "trace_id": "afc7516fb325",
+      "name": "eval tx1002-timeout-settled",
+      "total_ms": 24195,
+      "llm_calls": 9,
+      "tool_calls": 6,
+      "input_tokens": 14162,
+      "output_tokens": 2900,
+      "reasoning_tokens": 2082,
+      "cost_usd": 0.015781,
+      "errors": []
+    }
+  },
+  {
+    "id": "tx1006-timeout-not-found",
+    "passed": true,
+    "problems": [],
+    "trajectory": [
+      "get_transaction",
+      "check_clearing_status",
+      "search_knowledge_base",
+      "recall_past_investigations",
+      "explore_knowledge_graph",
+      "explore_knowledge_graph"
+    ],
+    "approvals_requested": 0,
+    "trace": {
+      "trace_id": "5c4bb8f86fc4",
+      "name": "eval tx1006-timeout-not-found",
+      "total_ms": 22739,
+      "llm_calls": 9,
+      "tool_calls": 6,
+      "input_tokens": 14513,
+      "output_tokens": 2668,
+      "reasoning_tokens": 1843,
+      "cost_usd": 0.015261,
+      "errors": []
+    }
+  },
+  {
+    "id": "tx1004-invalid-account",
+    "passed": true,
+    "problems": [],
+    "trajectory": [
+      "get_transaction",
+      "check_clearing_status",
+      "search_knowledge_base",
+      "search_knowledge_base",
+      "recall_past_investigations",
+      "explore_knowledge_graph",
+      "explore_knowledge_graph"
+    ],
+    "approvals_requested": 0,
+    "trace": {
+      "trace_id": "cd94577e6706",
+      "name": "eval tx1004-invalid-account",
+      "total_ms": 34001,
+      "llm_calls": 10,
+      "tool_calls": 7,
+      "input_tokens": 16116,
+      "output_tokens": 2820,
+      "reasoning_tokens": 1917,
+      "cost_usd": 0.016518,
+      "errors": []
+    }
+  }
+]
