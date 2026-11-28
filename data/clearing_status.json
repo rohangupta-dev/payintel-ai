@@ -1,0 +1,13 @@
+{
+  "_note": "Synthetic clearing-system status, standing in for a real clearing API.",
+  "TX1001": {"clearing_status": "ACSC", "meaning": "accepted, settlement completed", "settled": true},
+  "TX1002": {"clearing_status": "ACSC", "meaning": "accepted, settlement completed", "settled": true, "note": "pacs.002 was sent by clearing but never received by the payment hub"},
+  "TX1003": {"clearing_status": "PDNG", "meaning": "pending", "settled": false},
+  "TX1004": {"clearing_status": "RJCT", "meaning": "rejected", "reason_code": "AC04", "reason": "closed account", "settled": false},
+  "TX1005": {"clearing_status": "ACSC", "meaning": "accepted, settlement completed", "settled": true},
+  "TX1006": {"clearing_status": "NOT_FOUND", "meaning": "the clearing system has no record of this payment", "settled": false},
+  "TX1007": {"clearing_status": "ACSC", "meaning": "accepted, settlement completed", "settled": true},
+  "TX1008": {"clearing_status": "PDNG", "meaning": "pending", "settled": false},
+  "TX1009": {"clearing_status": "ACSC", "meaning": "accepted, settlement completed", "settled": true},
+  "TX1010": {"clearing_status": "RJCT", "meaning": "rejected", "reason_code": "AM04", "reason": "insufficient funds", "settled": false}
+}

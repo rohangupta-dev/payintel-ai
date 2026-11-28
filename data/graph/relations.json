@@ -1,0 +1,32 @@
+{
+  "_note": "Curated, synthetic relationships between payment-operations entities. Transaction -> error code edges are added from data/transactions.csv.",
+  "triples": [
+    ["E1045", "TRIGGERED_BY", "missing pacs.002"],
+    ["E1045", "GOVERNED_BY", "retry_and_duplicate_policy"],
+    ["E1045", "DOCUMENTED_IN", "error_code_runbook"],
+    ["E1045", "COMMUNICATED_WITH", "template: payment delayed after a timeout"],
+    ["E2050", "DOCUMENTED_IN", "error_code_runbook"],
+    ["E2050", "REPORTED_AS", "pacs.002 RJCT AC04"],
+    ["E3050", "DOCUMENTED_IN", "error_code_runbook"],
+    ["E3050", "REPORTED_AS", "pacs.002 RJCT AM04"],
+    ["E4010", "DOCUMENTED_IN", "error_code_runbook"],
+    ["E4010", "GOVERNED_BY", "retry_and_duplicate_policy"],
+    ["E5001", "DOCUMENTED_IN", "error_code_runbook"],
+    ["E5001", "GOVERNED_BY", "aml_screening_procedure"],
+    ["E5001", "COMMUNICATED_WITH", "template: payment under routine review"],
+    ["E6020", "GOVERNED_BY", "cutoff_and_settlement"],
+    ["E8100", "GOVERNED_BY", "retry_and_duplicate_policy"],
+    ["incident 2026-03 clearing timeouts", "CAUSED", "E1045"],
+    ["incident 2026-03 clearing timeouts", "ROOT_CAUSE", "expired TLS certificate on clearing gateway"],
+    ["incident 2026-03 clearing timeouts", "LED_TO", "37 duplicate payments"],
+    ["37 duplicate payments", "RECOVERED_WITH", "camt.056"],
+    ["incident 2026-07 duplicate salaries", "CAUSED", "212 duplicate payments"],
+    ["incident 2026-07 duplicate salaries", "ROOT_CAUSE", "pain.001 file resent by customer ERP"],
+    ["incident 2026-07 duplicate salaries", "LED_TO_CHANGE", "E4010"],
+    ["212 duplicate payments", "RECOVERED_WITH", "camt.056"],
+    ["camt.056", "ANSWERED_BY", "camt.029"],
+    ["camt.029", "MAY_BE_FOLLOWED_BY", "pacs.004"],
+    ["pacs.008", "ACKNOWLEDGED_BY", "missing pacs.002"],
+    ["pain.001", "PRODUCES", "pacs.008"]
+  ]
+}

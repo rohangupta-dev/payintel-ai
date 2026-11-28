@@ -1,0 +1,32 @@
+# Evals against the real model: run manually or weekly. Needs the repository secret
+# GOOGLE_API_KEY. A failing eval gate fails the workflow, like a failing test.
+name: evals
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    env:
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install uv
+      - run: uv sync --frozen
+      - run: uv run python -m payintel_ai.rag.ingest
+      - name: Classifier eval gate
+        run: uv run python -m payintel_ai.run_evals --repeats 1
+      - name: Retrieval eval
+        run: uv run python -m payintel_ai.rag.eval_retrieval
+      - name: RAG answer eval gate (LLM-as-judge)
+        run: uv run python -m payintel_ai.eval.run_rag_evals
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: evals/results/

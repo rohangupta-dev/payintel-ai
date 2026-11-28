@@ -29,6 +29,20 @@ def trim_history(history: list, max_turns: int = MAX_TURNS) -> list:
     return history[-2 * max_turns :]
 
 
+def reply(model, history: list, question: str, stream: bool = False):
+    """One chat turn: send system prompt + recent history + question.
+
+    Returns (answer text, token usage, number of messages sent)."""
+    messages = [SystemMessage(SYSTEM_PROMPT), *trim_history(history), HumanMessage(question)]
+    full = None
+    for chunk in model.stream(messages):  # streaming: pieces arrive as they are generated
+        if stream:
+            print(chunk.text, end="", flush=True)  # .text skips reasoning signatures
+        full = chunk if full is None else full + chunk  # chunks add up to one message
+    text = full.text if full else ""
+    return text, (getattr(full, "usage_metadata", None) or {}), len(messages)
+
+
 def main() -> None:
     model = get_chat_model(temperature=0.3)
     history: list = []
@@ -41,23 +55,15 @@ def main() -> None:
         if not question:
             continue
 
-        # Everything the model sees this turn: system prompt + recent history + new question.
-        messages = [SystemMessage(SYSTEM_PROMPT), *trim_history(history), HumanMessage(question)]
-
         print("PayIntel: ", end="", flush=True)
-        full = None
-        for chunk in model.stream(messages):  # streaming: print each piece as it arrives
-            print(chunk.text, end="", flush=True)  # .text skips reasoning signatures
-            full = chunk if full is None else full + chunk  # chunks add up to one message
+        text, usage, sent = reply(model, history, question, stream=True)
         print()
-
-        usage = getattr(full, "usage_metadata", None) or {}
         print(
-            f"   [sent {len(messages)} messages | input tokens: {usage.get('input_tokens', '?')}"
+            f"   [sent {sent} messages | input tokens: {usage.get('input_tokens', '?')}"
             f" | output tokens: {usage.get('output_tokens', '?')}]\n"
         )
 
-        history += [HumanMessage(question), AIMessage(full.text if full else "")]
+        history += [HumanMessage(question), AIMessage(text)]
 
 
 if __name__ == "__main__":

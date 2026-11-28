@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-28",
+  "k": 5,
+  "report": {
+    "bm25": {
+      "hit@3": 0.8571428571428571,
+      "recall@5": 0.880952380952381,
+      "mrr": 0.8035714285714286,
+      "first_relevant_rank": {
+        "e1045-resend": 2,
+        "rjct-meaning": 1,
+        "recall-mistake": 3,
+        "march-root-cause": 1,
+        "salary-twice": 1,
+        "batch-cutoff": 1,
+        "sanctions-customer": 1,
+        "e8100-code": 1,
+        "auto-retries": 1,
+        "return-funds": 1,
+        "paraphrase-no-confirmation": 4,
+        "paraphrase-weekend": 6,
+        "paraphrase-tipping-off": 1,
+        "four-eyes": 1
+      }
+    },
+    "vector": {
+      "hit@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9642857142857143,
+      "first_relevant_rank": {
+        "e1045-resend": 1,
+        "rjct-meaning": 1,
+        "recall-mistake": 1,
+        "march-root-cause": 1,
+        "salary-twice": 1,
+        "batch-cutoff": 1,
+        "sanctions-customer": 1,
+        "e8100-code": 1,
+        "auto-retries": 1,
+        "return-funds": 1,
+        "paraphrase-no-confirmation": 2,
+        "paraphrase-weekend": 1,
+        "paraphrase-tipping-off": 1,
+        "four-eyes": 1
+      }
+    },
+    "hybrid": {
+      "hit@3": 1.0,
+      "recall@5": 0.9761904761904762,
+      "mrr": 0.9642857142857143,
+      "first_relevant_rank": {
+        "e1045-resend": 1,
+        "rjct-meaning": 1,
+        "recall-mistake": 1,
+        "march-root-cause": 1,
+        "salary-twice": 1,
+        "batch-cutoff": 1,
+        "sanctions-customer": 1,
+        "e8100-code": 1,
+        "auto-retries": 1,
+        "return-funds": 1,
+        "paraphrase-no-confirmation": 2,
+        "paraphrase-weekend": 1,
+        "paraphrase-tipping-off": 1,
+        "four-eyes": 1
+      }
+    }
+  }
+}

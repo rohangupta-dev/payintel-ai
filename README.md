@@ -1,41 +1,120 @@
 # PayIntel AI
 
-A payment investigation assistant, built step by step while learning AI engineering. All payment data, error codes and runbooks are synthetic.
+**An AI assistant for payment operations:** it answers questions from a bank's runbooks, policies and incident
+reports with cited sources, classifies failed payments, and investigates them with a tool-using agent that
+asks a human before taking any action.
+
+Built in Python with LangChain, LangGraph, Chroma and Gemini, with evals, guardrails, tracing, an MCP server,
+a FastAPI service, Docker and CI. **All payment data, error codes, runbooks and incidents are synthetic.**
+
+## What it demonstrates
+
+| Area | In this repo |
+| --- | --- |
+| LLM application basics | Model factory with swappable providers (Gemini, Ollama), structured outputs (Pydantic + enums), streaming, token usage, stateless chat with a sliding window |
+| Prompt and context engineering | Role/task/constraints prompts, delimited untrusted data, "answer only from sources", static-first prompts for prompt caching, pinned facts |
+| RAG | Heading-aware chunking, embeddings, Chroma (HNSW, cosine), BM25, hybrid search with Reciprocal Rank Fusion, LLM reranking, cited answers, out-of-scope detection |
+| Agents | LangGraph ReAct agent, tool calling, step limit, argument validation, permission tiers, human-in-the-loop approval (`interrupt` + checkpointing), multi-agent compliance review (evaluator-optimizer), long-term memory |
+| MCP | Read-only MCP server exposing PayIntel tools and a resource to any MCP host |
+| Knowledge graph | networkx graph of transactions, error codes, messages, policies and incidents; Cypher export for Neo4j |
+| Evaluation | Classifier eval gate (pass bar, must-pass cases, repeats), retrieval metrics (Hit@3, Recall@5, MRR), LLM-as-judge (faithfulness, relevance, correctness), chatbot behaviour evals, agent trajectory evals |
+| LLMOps | Per-request traces with latency, tokens, reasoning tokens and cost; LangSmith-ready |
+| Production patterns | Model routing, fallback model, circuit breaker, semantic cache with safety scope, idempotency keys |
+| Security | Input guard (prompt injection, PII redaction), output guard (AML tipping-off, unsafe resend advice), least-privilege tools |
+| Delivery | FastAPI service, Dockerfile, docker-compose (+ Neo4j profile), GitHub Actions for tests and evals, `CLAUDE.md` for AI coding agents |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Q[Question] --> G1[Input guard] --> C{Semantic cache}
+  C -- hit --> A
+  C -- miss --> H[BM25 + vector search] --> F[RRF fusion] --> R[Rerank] --> L[LLM answers from sources] --> G2[Output guard] --> A[Answer + citations]
+  T[Transaction ID] --> AG[LangGraph agent]
+  AG <--> TL[Tools: transactions, clearing status, knowledge base, memory, knowledge graph]
+  AG -- write action --> HU[Human approval]
+  AG --> RP[Report] --> CR[Compliance reviewer] --> M[(Memory)]
+```
+
+More detail: [docs/architecture.md](docs/architecture.md) · design trade-offs: [docs/decisions.md](docs/decisions.md)
 
 ## Versions
 
-| Version | Status | What it does |
-| --- | --- | --- |
-| v0 | Done | Payment data service: load, look up and summarise transactions (pandas, pytest) |
-| v1 | Done | LLM chatbot and error classifier: `prompt \| model \| structured output`, streaming chat with history, provider swap (Gemini / Ollama), first eval cases |
-| v2 | Planned | Hybrid RAG assistant over runbooks (BM25 + vectors + RRF + reranking) |
-| v3 | Planned | Investigation agent with tools and MCP |
-| v4 | Planned | Memory, human approval, multi-agent |
-| v5 | Planned | Capstone: evaluated, traced, guarded, containerised |
+| Version | What was added |
+| --- | --- |
+| v0 | Payment data service (pandas) with tests |
+| v1 | LLM error classifier (`prompt \| model \| structured output`), streaming chatbot, classifier eval gate |
+| v2 | Hybrid RAG over a payments knowledge base, reranking, citations, retrieval evals |
+| v3 | LangGraph investigation agent with tools, MCP server, knowledge graph |
+| v4 | Human-in-the-loop approvals, checkpointing, long-term memory, compliance reviewer agent |
+| v5 | Guardrails, tracing and cost tracking, routing/fallback/circuit breaker, semantic cache, LLM-as-judge and agent evals, FastAPI, Docker, CI |
 
-## Setup
+## Quick start
 
 ```bash
 uv sync
-cp .env.example .env   # then add GOOGLE_API_KEY=... (or set LLM_PROVIDER=ollama)
+cp .env.example .env          # add GOOGLE_API_KEY (free key from Google AI Studio)
+uv run pytest -q              # offline tests, no key needed
+uv run python -m payintel_ai.rag.ingest
 ```
 
-## Run
+### Try it
 
 ```bash
-uv run python -m payintel_ai.demo basic            # one LLM call: answer, tokens, finish reason
-uv run python -m payintel_ai.demo classify TX1002  # classify one failed payment
-uv run python -m payintel_ai.demo failed           # classify all failed payments
-uv run python -m payintel_ai.demo swap TX1002      # same chain on Gemini and Ollama
-uv run python -m payintel_ai.chatbot               # streaming chat with history
-uv run python -m payintel_ai.run_evals             # score the classifier on eval cases
-uv run pytest -v                                   # offline tests (no API key needed)
+# Ask the knowledge base (hybrid retrieval + rerank + cited answer)
+uv run python -m payintel_ai.rag.ask "A payment failed with E1045. Can we resend it?"
+
+# Investigate a failed payment with the agent (asks you before any action)
+uv run python -m payintel_ai.agent.run TX1002
+
+# Classify a failed payment
+uv run python -m payintel_ai.demo classify TX1002
+
+# Explore the knowledge graph
+uv run python -m payintel_ai.graph.knowledge_graph TX1002
+
+# Run the API (docs at http://localhost:8000/docs)
+uv run uvicorn payintel_ai.api:app --reload
+
+# Run the MCP server (for Claude Desktop or another MCP host)
+uv run python -m payintel_ai.mcp_server
+
+# Or everything in Docker
+docker compose up --build
 ```
 
-## Design notes (v1)
+### Evaluate
 
-- **One model factory** (`llm.py`): the rest of the code never names a provider, so Gemini and Ollama are interchangeable.
-- **Source supplied in context**: the classifier looks up the runbook section for the error code and puts it in the prompt, delimited with tags. Unknown codes return `NOT_IN_RUNBOOK` instead of a guess.
-- **Prompt-cache friendly**: static instructions first, changing transaction data last.
-- **Typed output**: a Pydantic schema with enums for category and severity.
-- **Tests vs evals**: pytest uses a stub model to test our code; `run_evals` measures the real model, including a prompt-injection case.
+```bash
+uv run python -m payintel_ai.run_evals                 # classifier: pass bar + must-pass cases
+uv run python -m payintel_ai.rag.eval_retrieval        # BM25 vs vector vs hybrid
+uv run python -m payintel_ai.eval.run_rag_evals        # answers scored by LLM-as-judge
+uv run python -m payintel_ai.eval.run_chatbot_evals    # chatbot behaviour rules
+uv run python -m payintel_ai.eval.run_agent_evals      # agent trajectories, cost and latency
+```
+
+Latest results are saved in `evals/results/`.
+
+## Repository map
+
+```
+src/payintel_ai/
+  llm.py               model + embedding factories (provider-neutral)
+  classifier.py        v1 classifier chain        chatbot.py   v1 streaming chat
+  rag/                 ingest, retrieval (BM25, vectors, RRF), rerank, answer, ask, eval_retrieval
+  agent/               tools (permission tiers), graph (LangGraph), memory, run
+  security/guards.py   input and output guardrails
+  observability/       tracer: latency, tokens, cost per span
+  production/          routing, fallback, circuit breaker, semantic cache
+  graph/               knowledge graph + Cypher export
+  eval/                LLM-as-judge, RAG/chatbot/agent eval runners
+  api.py               FastAPI service          mcp_server.py   MCP server
+data/                  synthetic transactions, clearing status, knowledge base, graph relations
+evals/                 eval cases and results       tests/   offline test suite
+docs/                  architecture, design decisions
+```
+
+## How it was built
+
+Designed, reviewed and evaluated by me; implemented with AI-assisted development (Claude). Every change is
+covered by offline tests and checked with the evals above.

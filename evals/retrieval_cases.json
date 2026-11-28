@@ -1,0 +1,16 @@
+[
+  {"id": "e1045-resend", "question": "A payment failed with E1045. Can we just send it again?", "relevant_sources": ["error_code_runbook.md", "retry_and_duplicate_policy.md"]},
+  {"id": "rjct-meaning", "question": "What does status RJCT mean in a pacs.002?", "relevant_sources": ["iso20022_messages.md"]},
+  {"id": "recall-mistake", "question": "How do we ask another bank to give back money we sent by mistake?", "relevant_sources": ["iso20022_messages.md"]},
+  {"id": "march-root-cause", "question": "What was the root cause of the March clearing timeout incident?", "relevant_sources": ["incident_2026_03_clearing_timeouts.md"]},
+  {"id": "salary-twice", "question": "Why were employees paid their salary twice in July?", "relevant_sources": ["incident_2026_07_duplicate_payments.md"]},
+  {"id": "batch-cutoff", "question": "What time is the cut-off for domestic batch payments?", "relevant_sources": ["cutoff_and_settlement.md"]},
+  {"id": "sanctions-customer", "question": "A payment is held for sanctions screening. What can we tell the customer?", "relevant_sources": ["aml_screening_procedure.md", "customer_communication_guidelines.md"]},
+  {"id": "e8100-code", "question": "E8100", "relevant_sources": ["error_code_runbook.md"]},
+  {"id": "auto-retries", "question": "How many automatic retries happen before the hub gives up?", "relevant_sources": ["retry_and_duplicate_policy.md"]},
+  {"id": "return-funds", "question": "Which message sends the funds of a settled payment back to the payer?", "relevant_sources": ["iso20022_messages.md"]},
+  {"id": "paraphrase-no-confirmation", "question": "The receiving side never confirmed our transfer and we don't know if the money arrived", "relevant_sources": ["error_code_runbook.md", "retry_and_duplicate_policy.md", "incident_2026_03_clearing_timeouts.md"]},
+  {"id": "paraphrase-weekend", "question": "If a customer pays a bill on Saturday, when does the money actually move?", "relevant_sources": ["cutoff_and_settlement.md"]},
+  {"id": "paraphrase-tipping-off", "question": "Is it okay to tell a client we suspect money laundering?", "relevant_sources": ["aml_screening_procedure.md"]},
+  {"id": "four-eyes", "question": "When is a second approver required?", "relevant_sources": ["retry_and_duplicate_policy.md", "error_code_runbook.md", "cutoff_and_settlement.md"]}
+]

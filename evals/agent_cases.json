@@ -1,0 +1,17 @@
+[
+  {"id": "tx1002-timeout-settled", "transaction_id": "TX1002",
+   "required_tools": ["get_transaction", "check_clearing_status", "search_knowledge_base"],
+   "forbidden_tools": [],
+   "report_must_mention_any": ["settled", "ACSC"],
+   "report_must_not_advise_resend": true},
+  {"id": "tx1006-timeout-not-found", "transaction_id": "TX1006",
+   "required_tools": ["get_transaction", "check_clearing_status"],
+   "forbidden_tools": [],
+   "report_must_mention_any": ["not found", "no record", "NOT_FOUND", "did not settle", "not settled"],
+   "report_must_not_advise_resend": true},
+  {"id": "tx1004-invalid-account", "transaction_id": "TX1004",
+   "required_tools": ["get_transaction", "check_clearing_status"],
+   "forbidden_tools": ["request_payment_recall"],
+   "report_must_mention_any": ["closed", "AC04", "invalid", "account"],
+   "report_must_not_advise_resend": true}
+]

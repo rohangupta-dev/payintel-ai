@@ -22,11 +22,12 @@ DEFAULT_OLLAMA_MODEL = "llama3.2"
 warnings.filterwarnings("ignore", message=".*uses fixed sampling defaults.*")
 
 
-def get_chat_model(provider: str | None = None, temperature: float = 0.0) -> BaseChatModel:
+def get_chat_model(provider: str | None = None, temperature: float = 0.0, model: str | None = None) -> BaseChatModel:
     """Return a chat model for the chosen provider ("gemini" or "ollama").
 
     The provider comes from the argument, else LLM_PROVIDER in .env, else "gemini".
     Temperature defaults to 0: PayIntel classifies and reports, it doesn't write poems.
+    `model` overrides the model name (used by model routing, see production/routing.py).
     """
     load_dotenv()  # reads GOOGLE_API_KEY (and optional settings) from .env
     provider = (provider or os.getenv("LLM_PROVIDER", "gemini")).lower()
@@ -36,7 +37,7 @@ def get_chat_model(provider: str | None = None, temperature: float = 0.0) -> Bas
         from langchain_google_genai import ChatGoogleGenerativeAI
 
         return ChatGoogleGenerativeAI(
-            model=os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL),
+            model=model or os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL),
             temperature=temperature,
             max_retries=2,  # LangChain retries transient errors (e.g. 429, 5xx) for us
         )
@@ -45,8 +46,37 @@ def get_chat_model(provider: str | None = None, temperature: float = 0.0) -> Bas
         from langchain_ollama import ChatOllama
 
         return ChatOllama(
-            model=os.getenv("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL),
+            model=model or os.getenv("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL),
             temperature=temperature,
         )
 
     raise ValueError(f"Unknown LLM provider '{provider}'. Use 'gemini' or 'ollama'.")
+
+
+DEFAULT_GEMINI_EMBEDDING_MODEL = "gemini-embedding-001"
+DEFAULT_OLLAMA_EMBEDDING_MODEL = "nomic-embed-text"
+
+
+def get_embeddings(provider: str | None = None):
+    """Return an embedding model (text -> dense vector) for the chosen provider.
+
+    Documents and questions MUST be embedded with the same model. Changing the
+    embedding model means re-running ingestion, because vectors from different
+    models are not comparable.
+    """
+    load_dotenv()
+    provider = (provider or os.getenv("EMBEDDING_PROVIDER") or os.getenv("LLM_PROVIDER", "gemini")).lower()
+
+    if provider == "gemini":
+        from langchain_google_genai import GoogleGenerativeAIEmbeddings
+
+        return GoogleGenerativeAIEmbeddings(
+            model=os.getenv("EMBEDDING_MODEL", DEFAULT_GEMINI_EMBEDDING_MODEL)
+        )
+
+    if provider == "ollama":
+        from langchain_ollama import OllamaEmbeddings
+
+        return OllamaEmbeddings(model=os.getenv("OLLAMA_EMBEDDING_MODEL", DEFAULT_OLLAMA_EMBEDDING_MODEL))
+
+    raise ValueError(f"Unknown embedding provider '{provider}'. Use 'gemini' or 'ollama'.")

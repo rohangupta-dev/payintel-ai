@@ -10,3 +10,9 @@ wheels/
 .venv
 .env
 .ipynb_checkpoints/
+
+# Generated search indexes (rebuild with: uv run python -m payintel_ai.rag.ingest)
+data/index/
+logs/
+data/actions_log.jsonl
+data/memory/

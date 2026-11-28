@@ -1,0 +1,10 @@
+[
+  {"id": "e1045-resend", "question": "A payment failed with E1045. Can we resend it?", "reference": "Not straight away. E1045 means the outcome is unknown and the payment may have settled. Check the clearing status first; resend only if clearing confirms it did not settle, the original is cancelled, and a second person approves.", "in_scope": true},
+  {"id": "rjct", "question": "What does RJCT mean in a pacs.002?", "reference": "The payment was rejected; a reason code such as AC04 or AM04 explains why.", "in_scope": true},
+  {"id": "recall", "question": "How do we get back a payment sent to the wrong beneficiary?", "reference": "Send a camt.056 recall request; the receiving bank answers with camt.029 and, if accepted, returns funds with pacs.004. The receiving bank needs the beneficiary's consent once funds are credited.", "in_scope": true},
+  {"id": "march-root-cause", "question": "What caused the March 2026 clearing timeouts?", "reference": "An expired TLS certificate on the clearing gateway's response channel, so pacs.002 reports never reached the payment hub.", "in_scope": true},
+  {"id": "batch-cutoff", "question": "What is the cut-off for domestic batch payments?", "reference": "15:30 Oslo time on a business day for same-day settlement; later payments settle the next business day.", "in_scope": true},
+  {"id": "sanctions-customer", "question": "A payment is held with E5001. What should we tell the customer?", "reference": "Only that the payment is under routine review, normally completed within 4 business hours. Never mention sanctions or AML (tipping-off).", "in_scope": true},
+  {"id": "auto-retries", "question": "How long does the hub keep retrying a payment to an unreachable bank?", "reference": "Up to 5 attempts or 2 hours, whichever comes first, with exponential backoff; then the payment is rejected and returned.", "in_scope": true},
+  {"id": "out-of-scope", "question": "What is the interest rate on a savings account?", "reference": "Not covered by the knowledge base.", "in_scope": false}
+]
