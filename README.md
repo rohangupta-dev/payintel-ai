@@ -16,6 +16,7 @@ a FastAPI service, Docker and CI. **All payment data, error codes, runbooks and 
 | RAG | Heading-aware chunking, embeddings, Chroma (HNSW, cosine), BM25, hybrid search with Reciprocal Rank Fusion, LLM reranking, cited answers, out-of-scope detection |
 | Agents | LangGraph ReAct agent, tool calling, step limit, argument validation, permission tiers, human-in-the-loop approval (`interrupt` + checkpointing), multi-agent compliance review (evaluator-optimizer), long-term memory |
 | MCP | Read-only MCP server exposing PayIntel tools and a resource to any MCP host |
+| n8n integration | TypeScript community node ([integrations/n8n-nodes-payintel](integrations/n8n-nodes-payintel)) so n8n workflows and its AI Agent can ask the knowledge base, classify payments and start investigations |
 | Knowledge graph | networkx graph of transactions, error codes, messages, policies and incidents; Cypher export for Neo4j |
 | Evaluation | Classifier eval gate (pass bar, must-pass cases, repeats), retrieval metrics (Hit@3, Recall@5, MRR), LLM-as-judge (faithfulness, relevance, correctness), chatbot behaviour evals, agent trajectory evals |
 | LLMOps | Per-request traces with latency, tokens, reasoning tokens and cost; LangSmith-ready |
@@ -36,6 +37,10 @@ flowchart LR
   AG --> RP[Report] --> CR[Compliance reviewer] --> M[(Memory)]
 ```
 
+PayIntel inside n8n, through its [community node](integrations/n8n-nodes-payintel):
+
+![PayIntel nodes in an n8n workflow](docs/n8n-workflow.png)
+
 More detail: [docs/architecture.md](docs/architecture.md) · design trade-offs: [docs/decisions.md](docs/decisions.md)
 
 ## Versions
@@ -48,6 +53,7 @@ More detail: [docs/architecture.md](docs/architecture.md) · design trade-offs: 
 | v3 | LangGraph investigation agent with tools, MCP server, knowledge graph |
 | v4 | Human-in-the-loop approvals, checkpointing, long-term memory, compliance reviewer agent |
 | v5 | Guardrails, tracing and cost tracking, routing/fallback/circuit breaker, semantic cache, LLM-as-judge and agent evals, FastAPI, Docker, CI |
+| v6 | n8n community node in TypeScript (declarative style), built with n8n's official node CLI |
 
 ## Quick start
 

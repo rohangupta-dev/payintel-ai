@@ -16,3 +16,6 @@ data/index/
 logs/
 data/actions_log.jsonl
 data/memory/
+
+# Personal files (CVs etc.) saved here by the Claude app: never commit
+Claude outputs/
