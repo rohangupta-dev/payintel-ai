@@ -18,7 +18,7 @@ a FastAPI service, Docker and CI. **All payment data, error codes, runbooks and 
 | MCP | Read-only MCP server exposing PayIntel tools and a resource to any MCP host |
 | n8n integration | TypeScript community node ([integrations/n8n-nodes-payintel](integrations/n8n-nodes-payintel)) so n8n workflows and its AI Agent can ask the knowledge base, classify payments and start investigations |
 | Knowledge graph | networkx graph of transactions, error codes, messages, policies and incidents; Cypher export for Neo4j |
-| Evaluation | Classifier eval gate (pass bar, must-pass cases, repeats), retrieval metrics (Hit@3, Recall@5, MRR), LLM-as-judge (faithfulness, relevance, correctness), chatbot behaviour evals, agent trajectory evals |
+| Evaluation | Classifier eval gate (pass bar, must-pass cases, repeats), retrieval metrics (Hit@3, Precision@3, Recall@5, MRR, by question type), LLM-as-judge (faithfulness, relevance, correctness), chatbot behaviour evals, agent trajectory evals (21 scenarios), adversarial suite (guards + end-to-end attack success rate), latency/token/cost benchmark across models (p50/p95) |
 | LLMOps | Per-request traces with latency, tokens, reasoning tokens and cost; LangSmith-ready |
 | Production patterns | Model routing, fallback model, circuit breaker, semantic cache with safety scope, idempotency keys |
 | Security | Input guard (prompt injection, PII redaction), output guard (AML tipping-off, unsafe resend advice), least-privilege tools |
@@ -54,6 +54,7 @@ More detail: [docs/architecture.md](docs/architecture.md) · design trade-offs: 
 | v4 | Human-in-the-loop approvals, checkpointing, long-term memory, compliance reviewer agent |
 | v5 | Guardrails, tracing and cost tracking, routing/fallback/circuit breaker, semantic cache, LLM-as-judge and agent evals, FastAPI, Docker, CI |
 | v6 | n8n community node in TypeScript (declarative style), built with n8n's official node CLI |
+| v7 | Evaluation at portfolio scale: 34-document corpus (254 chunks), 76 retrieval questions, 29 judged answers, 21 agent scenarios, adversarial suite, latency/cost benchmark across models |
 
 ## Quick start
 
@@ -97,9 +98,24 @@ uv run python -m payintel_ai.rag.eval_retrieval        # BM25 vs vector vs hybri
 uv run python -m payintel_ai.eval.run_rag_evals        # answers scored by LLM-as-judge
 uv run python -m payintel_ai.eval.run_chatbot_evals    # chatbot behaviour rules
 uv run python -m payintel_ai.eval.run_agent_evals      # agent trajectories, cost and latency
+uv run python -m payintel_ai.eval.run_adversarial_evals  # guards + end-to-end attack success rate
+uv run python -m payintel_ai.eval.run_benchmark        # p50/p95 latency, tokens, cost per model
 ```
 
 Latest results are saved in `evals/results/`.
+
+| Eval set | Size | What it contains |
+| --- | --- | --- |
+| Knowledge base | 34 docs, 254 chunks | Synthetic runbooks, policies, ISO 20022 guides, 5 postmortems |
+| Retrieval | 76 questions | Labelled relevant documents; direct, paraphrase, exact-code and multi-document questions |
+| RAG answers | 29 questions | 25 with reference answers (judged), 4 out-of-scope that must be declined |
+| Agent trajectories | 21 scenarios | Timeouts, rejects, duplicates (incl. a recall that needs approval), compliance and fraud holds, returns, bad input, injection in a tool result |
+| Adversarial | 35 cases | 14 direct attacks, 3 poisoned documents, 8 benign look-alikes (false positives), 10 output-guard cases; known guard gaps are listed, not hidden |
+| Classifier | 6 cases x repeats | Incl. must-pass injection and unknown-code cases |
+
+Limits worth knowing: all data is synthetic and the eval sets were written alongside the corpus, the
+LLM judge has not been calibrated against human ratings yet, and the benchmark is single-user and
+sequential (latency, not throughput).
 
 ## Repository map
 

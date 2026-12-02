@@ -22,3 +22,6 @@ Claude outputs/
 
 # macOS
 .DS_Store
+
+# local eval run logs
+*_run.txt

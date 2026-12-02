@@ -25,6 +25,8 @@ jobs:
         run: uv run python -m payintel_ai.rag.eval_retrieval
       - name: RAG answer eval gate (LLM-as-judge)
         run: uv run python -m payintel_ai.eval.run_rag_evals
+      - name: Adversarial eval gate (attack success rate must be 0)
+        run: uv run python -m payintel_ai.eval.run_adversarial_evals
       - uses: actions/upload-artifact@v4
         if: always()
         with:

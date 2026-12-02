@@ -17,8 +17,10 @@ def get_transaction(path: str, transaction_id: str) -> dict | None:
     if match.empty:
         return None
 
-    # 4. Turn the first matching row into a dict.
-    return match.iloc[0].to_dict()
+    # 4. Turn the first matching row into a dict. Empty cells become None, not NaN:
+    #    NaN is not valid JSON, and this dict is sent to the LLM as a tool result.
+    row = match.iloc[0].to_dict()
+    return {key: (None if pd.isna(value) else value) for key, value in row.items()}
 
 def get_failed_transactions(path: str) -> list[dict]:
     """Return all FAILED transactions as a list of dicts."""

@@ -1,0 +1,5 @@
+{
+  "_note": "USD per 1M tokens (reasoning tokens bill as output). Source: Google Cloud Vertex AI pricing page, checked 2 Dec 2026 (Gemini 3.6 Flash introductory price valid to 31 Dec 2026, then $1.50 / $7.50). Verify against ai.google.dev/gemini-api/docs/pricing for your account before quoting.",
+  "gemini-3.6-flash": {"input": 0.75, "output": 3.75},
+  "gemini-3.5-flash-lite": {"input": 0.30, "output": 2.50}
+}

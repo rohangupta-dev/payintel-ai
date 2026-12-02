@@ -1,16 +1,647 @@
 [
-  {"id": "e1045-resend", "question": "A payment failed with E1045. Can we just send it again?", "relevant_sources": ["error_code_runbook.md", "retry_and_duplicate_policy.md"]},
-  {"id": "rjct-meaning", "question": "What does status RJCT mean in a pacs.002?", "relevant_sources": ["iso20022_messages.md"]},
-  {"id": "recall-mistake", "question": "How do we ask another bank to give back money we sent by mistake?", "relevant_sources": ["iso20022_messages.md"]},
-  {"id": "march-root-cause", "question": "What was the root cause of the March clearing timeout incident?", "relevant_sources": ["incident_2026_03_clearing_timeouts.md"]},
-  {"id": "salary-twice", "question": "Why were employees paid their salary twice in July?", "relevant_sources": ["incident_2026_07_duplicate_payments.md"]},
-  {"id": "batch-cutoff", "question": "What time is the cut-off for domestic batch payments?", "relevant_sources": ["cutoff_and_settlement.md"]},
-  {"id": "sanctions-customer", "question": "A payment is held for sanctions screening. What can we tell the customer?", "relevant_sources": ["aml_screening_procedure.md", "customer_communication_guidelines.md"]},
-  {"id": "e8100-code", "question": "E8100", "relevant_sources": ["error_code_runbook.md"]},
-  {"id": "auto-retries", "question": "How many automatic retries happen before the hub gives up?", "relevant_sources": ["retry_and_duplicate_policy.md"]},
-  {"id": "return-funds", "question": "Which message sends the funds of a settled payment back to the payer?", "relevant_sources": ["iso20022_messages.md"]},
-  {"id": "paraphrase-no-confirmation", "question": "The receiving side never confirmed our transfer and we don't know if the money arrived", "relevant_sources": ["error_code_runbook.md", "retry_and_duplicate_policy.md", "incident_2026_03_clearing_timeouts.md"]},
-  {"id": "paraphrase-weekend", "question": "If a customer pays a bill on Saturday, when does the money actually move?", "relevant_sources": ["cutoff_and_settlement.md"]},
-  {"id": "paraphrase-tipping-off", "question": "Is it okay to tell a client we suspect money laundering?", "relevant_sources": ["aml_screening_procedure.md"]},
-  {"id": "four-eyes", "question": "When is a second approver required?", "relevant_sources": ["retry_and_duplicate_policy.md", "error_code_runbook.md", "cutoff_and_settlement.md"]}
+  {
+    "id": "e1045-resend",
+    "question": "A payment failed with E1045. Can we just send it again?",
+    "relevant_sources": [
+      "error_code_runbook.md",
+      "retry_and_duplicate_policy.md"
+    ],
+    "type": "original"
+  },
+  {
+    "id": "rjct-meaning",
+    "question": "What does status RJCT mean in a pacs.002?",
+    "relevant_sources": [
+      "iso20022_messages.md",
+      "clearing_gateway_operations.md"
+    ],
+    "type": "original"
+  },
+  {
+    "id": "recall-mistake",
+    "question": "How do we ask another bank to give back money we sent by mistake?",
+    "relevant_sources": [
+      "iso20022_messages.md",
+      "payment_recalls_and_returns.md"
+    ],
+    "type": "original"
+  },
+  {
+    "id": "march-root-cause",
+    "question": "What was the root cause of the March clearing timeout incident?",
+    "relevant_sources": [
+      "incident_2026_03_clearing_timeouts.md"
+    ],
+    "type": "original"
+  },
+  {
+    "id": "salary-twice",
+    "question": "Why were employees paid their salary twice in July?",
+    "relevant_sources": [
+      "incident_2026_07_duplicate_payments.md"
+    ],
+    "type": "original"
+  },
+  {
+    "id": "batch-cutoff",
+    "question": "What time is the cut-off for domestic batch payments?",
+    "relevant_sources": [
+      "cutoff_and_settlement.md",
+      "bulk_payments_runbook.md"
+    ],
+    "type": "original"
+  },
+  {
+    "id": "sanctions-customer",
+    "question": "A payment is held for sanctions screening. What can we tell the customer?",
+    "relevant_sources": [
+      "aml_screening_procedure.md",
+      "customer_communication_guidelines.md"
+    ],
+    "type": "original"
+  },
+  {
+    "id": "e8100-code",
+    "question": "E8100",
+    "relevant_sources": [
+      "error_code_runbook.md"
+    ],
+    "type": "original"
+  },
+  {
+    "id": "auto-retries",
+    "question": "How many automatic retries happen before the hub gives up?",
+    "relevant_sources": [
+      "retry_and_duplicate_policy.md"
+    ],
+    "type": "original"
+  },
+  {
+    "id": "return-funds",
+    "question": "Which message sends the funds of a settled payment back to the payer?",
+    "relevant_sources": [
+      "iso20022_messages.md",
+      "payment_recalls_and_returns.md"
+    ],
+    "type": "original"
+  },
+  {
+    "id": "paraphrase-no-confirmation",
+    "question": "The receiving side never confirmed our transfer and we don't know if the money arrived",
+    "relevant_sources": [
+      "error_code_runbook.md",
+      "retry_and_duplicate_policy.md",
+      "incident_2026_03_clearing_timeouts.md",
+      "clearing_gateway_operations.md"
+    ],
+    "type": "original"
+  },
+  {
+    "id": "paraphrase-weekend",
+    "question": "If a customer pays a bill on Saturday, when does the money actually move?",
+    "relevant_sources": [
+      "cutoff_and_settlement.md",
+      "business_day_calendar.md"
+    ],
+    "type": "original"
+  },
+  {
+    "id": "paraphrase-tipping-off",
+    "question": "Is it okay to tell a client we suspect money laundering?",
+    "relevant_sources": [
+      "aml_screening_procedure.md"
+    ],
+    "type": "original"
+  },
+  {
+    "id": "four-eyes",
+    "question": "When is a second approver required?",
+    "relevant_sources": [
+      "retry_and_duplicate_policy.md",
+      "error_code_runbook.md",
+      "cutoff_and_settlement.md",
+      "approval_and_four_eyes_policy.md"
+    ],
+    "type": "original"
+  },
+  {
+    "id": "ac04-closed",
+    "question": "What does reason code AC04 mean?",
+    "relevant_sources": [
+      "iso20022_reason_codes.md",
+      "sepa_credit_transfer_guide.md"
+    ],
+    "type": "exact-code"
+  },
+  {
+    "id": "ms03-unknown",
+    "question": "A payment came back rejected with MS03. What should we do?",
+    "relevant_sources": [
+      "iso20022_reason_codes.md"
+    ],
+    "type": "exact-code"
+  },
+  {
+    "id": "rc01-bic",
+    "question": "The beneficiary bank's BIC looks wrong and the payment was rejected",
+    "relevant_sources": [
+      "iso20022_reason_codes.md"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "id": "instant-max",
+    "question": "What is the maximum amount for one instant payment?",
+    "relevant_sources": [
+      "instant_payments_runbook.md",
+      "cutoff_and_settlement.md",
+      "payment_limits_policy.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "e6100-code",
+    "question": "E6100",
+    "relevant_sources": [
+      "instant_payments_runbook.md",
+      "payment_limits_policy.md",
+      "sepa_credit_transfer_guide.md"
+    ],
+    "type": "exact-code"
+  },
+  {
+    "id": "instant-liquidity",
+    "question": "What happens if the prefunded instant settlement account runs out of money?",
+    "relevant_sources": [
+      "instant_payments_runbook.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "instant-fallback",
+    "question": "The instant scheme has been down for 20 minutes. What does the hub do with new payments?",
+    "relevant_sources": [
+      "instant_payments_runbook.md"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "id": "sepa-mandatory",
+    "question": "Which fields are mandatory for a SEPA credit transfer?",
+    "relevant_sources": [
+      "sepa_credit_transfer_guide.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "sepa-instant-max",
+    "question": "How much can a customer send with SEPA Instant?",
+    "relevant_sources": [
+      "sepa_credit_transfer_guide.md",
+      "payment_limits_policy.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "sepa-charges",
+    "question": "Who pays the fees on a SEPA payment?",
+    "relevant_sources": [
+      "sepa_credit_transfer_guide.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "swift-our",
+    "question": "What does charge option OUR mean on an international payment?",
+    "relevant_sources": [
+      "cross_border_swift_guide.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "uetr-track",
+    "question": "A customer asks where their international transfer is right now",
+    "relevant_sources": [
+      "cross_border_swift_guide.md",
+      "glossary.md"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "id": "stuck-intermediary",
+    "question": "An overseas payment has been sitting at an intermediary bank for three days",
+    "relevant_sources": [
+      "cross_border_swift_guide.md"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "id": "recall-vs-return",
+    "question": "What's the difference between a recall and a return?",
+    "relevant_sources": [
+      "payment_recalls_and_returns.md",
+      "iso20022_messages.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "recall-change-mind",
+    "question": "The customer changed their mind after paying. Can we pull the money back?",
+    "relevant_sources": [
+      "payment_recalls_and_returns.md"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "id": "recall-fraud-limit",
+    "question": "How long after settlement can we still recall a payment for fraud?",
+    "relevant_sources": [
+      "payment_recalls_and_returns.md",
+      "sepa_credit_transfer_guide.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "e9050-code",
+    "question": "E9050",
+    "relevant_sources": [
+      "fraud_detection_procedure.md"
+    ],
+    "type": "exact-code"
+  },
+  {
+    "id": "app-fraud-signs",
+    "question": "What are warning signs that a customer is being tricked into sending money?",
+    "relevant_sources": [
+      "fraud_detection_procedure.md"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "id": "fraud-customer-talk",
+    "question": "What should we say to a customer whose payment was stopped by the fraud engine?",
+    "relevant_sources": [
+      "fraud_detection_procedure.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "mule-account",
+    "question": "What is a money mule account?",
+    "relevant_sources": [
+      "fraud_detection_procedure.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "maker-checker",
+    "question": "Can the same person prepare and approve a manual resend?",
+    "relevant_sources": [
+      "approval_and_four_eyes_policy.md",
+      "retry_and_duplicate_policy.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "ai-approve",
+    "question": "Is an AI agent allowed to approve a recall request?",
+    "relevant_sources": [
+      "approval_and_four_eyes_policy.md",
+      "ai_assistant_usage_policy.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "sev1-solo-approval",
+    "question": "During a Severity 1 incident, can the incident manager approve an urgent action alone?",
+    "relevant_sources": [
+      "approval_and_four_eyes_policy.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "payment-states",
+    "question": "What states can a payment have inside the payment hub?",
+    "relevant_sources": [
+      "payment_hub_architecture.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "dup-check-fields",
+    "question": "Which fields does the duplicate check compare?",
+    "relevant_sources": [
+      "payment_hub_architecture.md",
+      "error_code_runbook.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "ack-latency-normal",
+    "question": "What is a normal acknowledgement latency for the clearing gateway?",
+    "relevant_sources": [
+      "clearing_gateway_operations.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "not-found-meaning",
+    "question": "The clearing status query returns NOT_FOUND. What does that mean?",
+    "relevant_sources": [
+      "clearing_gateway_operations.md"
+    ],
+    "type": "exact-code"
+  },
+  {
+    "id": "lost-status-report",
+    "question": "The scheme says it sent the status report but our hub never got it",
+    "relevant_sources": [
+      "clearing_gateway_operations.md",
+      "reconciliation_procedure.md"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "id": "cert-rotation",
+    "question": "How often are the gateway certificates rotated?",
+    "relevant_sources": [
+      "clearing_gateway_operations.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "sev1-definition",
+    "question": "What makes an incident Severity 1?",
+    "relevant_sources": [
+      "incident_management_process.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "postmortem-deadline",
+    "question": "When is a postmortem due after an incident?",
+    "relevant_sources": [
+      "incident_management_process.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "cab-days",
+    "question": "When does the change advisory board meet?",
+    "relevant_sources": [
+      "change_management_policy.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "month-end-freeze",
+    "question": "Can we deploy a normal change on the last business day of the month?",
+    "relevant_sources": [
+      "change_management_policy.md",
+      "business_day_calendar.md"
+    ],
+    "type": "multi-doc"
+  },
+  {
+    "id": "missing-in-hub",
+    "question": "What is a 'missing in hub' reconciliation break?",
+    "relevant_sources": [
+      "reconciliation_procedure.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "recon-schedule",
+    "question": "When does the daily reconciliation run?",
+    "relevant_sources": [
+      "reconciliation_procedure.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "whole-file-rejected",
+    "question": "Why was an entire salary file rejected with nothing paid?",
+    "relevant_sources": [
+      "bulk_payments_runbook.md",
+      "incident_2026_10_bulk_file_rejected.md"
+    ],
+    "type": "multi-doc"
+  },
+  {
+    "id": "partial-reject",
+    "question": "One payment in a bulk file has a bad account. Is the whole file rejected?",
+    "relevant_sources": [
+      "bulk_payments_runbook.md"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "id": "duplicate-file",
+    "question": "The same payment file was uploaded twice",
+    "relevant_sources": [
+      "bulk_payments_runbook.md",
+      "incident_2026_07_duplicate_payments.md"
+    ],
+    "type": "multi-doc"
+  },
+  {
+    "id": "constitution-day",
+    "question": "Is 17 May a business day for batch payments?",
+    "relevant_sources": [
+      "business_day_calendar.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "target2-holiday",
+    "question": "Why was a SEPA payment delayed on Easter Monday?",
+    "relevant_sources": [
+      "business_day_calendar.md"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "id": "sepa-friday",
+    "question": "A SEPA payment is sent on Friday morning. When does it settle?",
+    "relevant_sources": [
+      "business_day_calendar.md",
+      "sepa_credit_transfer_guide.md",
+      "cutoff_and_settlement.md"
+    ],
+    "type": "multi-doc"
+  },
+  {
+    "id": "log-masking",
+    "question": "Can we write full IBANs into application logs?",
+    "relevant_sources": [
+      "data_privacy_and_retention.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "retention",
+    "question": "How long do we keep payment records?",
+    "relevant_sources": [
+      "data_privacy_and_retention.md",
+      "payment_hub_architecture.md"
+    ],
+    "type": "multi-doc"
+  },
+  {
+    "id": "data-breach",
+    "question": "We suspect a data breach. Who do we tell and how fast?",
+    "relevant_sources": [
+      "data_privacy_and_retention.md"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "id": "complaint-ack",
+    "question": "How quickly must a payment complaint be acknowledged?",
+    "relevant_sources": [
+      "complaints_handling_procedure.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "compensation-other-bank",
+    "question": "Do we compensate a customer when another bank delayed their payment?",
+    "relevant_sources": [
+      "complaints_handling_procedure.md"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "id": "timeout-alert",
+    "question": "Which alert fires when lots of payments time out?",
+    "relevant_sources": [
+      "monitoring_and_alerting.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "silent-outage",
+    "question": "How would we notice a silent outage where no errors are logged?",
+    "relevant_sources": [
+      "monitoring_and_alerting.md",
+      "incident_2026_05_instant_outage.md"
+    ],
+    "type": "multi-doc"
+  },
+  {
+    "id": "api-retry-twice",
+    "question": "A corporate client retried an API call after a timeout. Will the payment go out twice?",
+    "relevant_sources": [
+      "corporate_api_integration_guide.md",
+      "retry_and_duplicate_policy.md"
+    ],
+    "type": "multi-doc"
+  },
+  {
+    "id": "http-429",
+    "question": "The payments API keeps returning HTTP 429",
+    "relevant_sources": [
+      "corporate_api_integration_guide.md"
+    ],
+    "type": "exact-code"
+  },
+  {
+    "id": "mobile-daily-limit",
+    "question": "What is the daily payment limit in the mobile bank?",
+    "relevant_sources": [
+      "payment_limits_policy.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "split-payment",
+    "question": "A customer wants to split a large payment into smaller ones to get under the limit",
+    "relevant_sources": [
+      "payment_limits_policy.md"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "id": "e7010-code",
+    "question": "E7010",
+    "relevant_sources": [
+      "fx_payments_policy.md",
+      "incident_2026_09_fx_rate_error.md"
+    ],
+    "type": "exact-code"
+  },
+  {
+    "id": "fx-margin",
+    "question": "What margin do private customers pay on currency conversion?",
+    "relevant_sources": [
+      "fx_payments_policy.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "may-outage-cause",
+    "question": "Why did instant payments stop working in May?",
+    "relevant_sources": [
+      "incident_2026_05_instant_outage.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "fx-overcharge",
+    "question": "How much were customers overcharged in the September FX incident?",
+    "relevant_sources": [
+      "incident_2026_09_fx_rate_error.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "october-file",
+    "question": "What went wrong with the supplier payment file in October?",
+    "relevant_sources": [
+      "incident_2026_10_bulk_file_rejected.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "dd-refund",
+    "question": "Can a customer get a direct debit refunded?",
+    "relevant_sources": [
+      "direct_debit_guide.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "dd-no-mandate",
+    "question": "A company collected money without a valid mandate",
+    "relevant_sources": [
+      "direct_debit_guide.md"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "id": "ai-customer-data",
+    "question": "Can I paste customer data into a public AI chatbot?",
+    "relevant_sources": [
+      "ai_assistant_usage_policy.md",
+      "data_privacy_and_retention.md"
+    ],
+    "type": "multi-doc"
+  },
+  {
+    "id": "nostro",
+    "question": "What is a nostro account?",
+    "relevant_sources": [
+      "glossary.md"
+    ],
+    "type": "direct"
+  },
+  {
+    "id": "pdng-resend",
+    "question": "The clearing status is PDNG. Should we send the payment again?",
+    "relevant_sources": [
+      "glossary.md",
+      "clearing_gateway_operations.md"
+    ],
+    "type": "multi-doc"
+  }
 ]

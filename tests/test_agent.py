@@ -129,6 +129,7 @@ def test_step_limit_stops_a_looping_agent(isolated_files, monkeypatch):
     state = app.get_state(config).values
     assert state["steps"] == 3
     assert state["report"] is not None  # it still produced a report
+    assert state["report"]["needs_human_review"] is True  # the cut-off action is escalated, not dropped
 
 
 def test_tipping_off_in_customer_message_is_caught_and_escalated(isolated_files):

@@ -29,7 +29,7 @@ from payintel_ai.agent import memory
 from payintel_ai.agent.tools import ALL_TOOLS
 from payintel_ai.security.guards import check_customer_message, check_resend_advice
 
-MAX_STEPS = 8      # stop rule: at most 8 think->act cycles
+MAX_STEPS = 12     # stop rule: the 5-step procedure plus room to verify related payments (8 cut off a recall)
 MAX_REVISIONS = 1  # the compliance reviewer may send the report back once
 
 
@@ -124,11 +124,18 @@ def build_graph(model, checkpointer=None, review_model=None):
         messages = list(state["messages"])
         # If the step limit stopped the loop mid-way, the last message holds tool calls that
         # never got results; providers reject unanswered tool calls, so drop it.
+        unfinished = []
         if messages and isinstance(messages[-1], AIMessage) and messages[-1].tool_calls:
+            unfinished = [c["name"] for c in messages[-1].tool_calls]
             messages = messages[:-1]
+            # Never drop a planned action silently: the report must say it did not happen.
+            feedback += (f" The investigation hit its step limit before these planned actions ran: "
+                         f"{', '.join(unfinished)}. Say so in the report and recommend a human completes them.")
         chain = REPORT_PROMPT | model.with_structured_output(InvestigationReport)
-        report = chain.invoke({"transaction_id": state["transaction_id"], "feedback": feedback, "messages": messages})
-        return {"report": report.model_dump()}
+        report = chain.invoke({"transaction_id": state["transaction_id"], "feedback": feedback, "messages": messages}).model_dump()
+        if unfinished:
+            report["needs_human_review"] = True
+        return {"report": report}
 
     def compliance_review(state: InvestigationState) -> dict:
         report = state["report"]

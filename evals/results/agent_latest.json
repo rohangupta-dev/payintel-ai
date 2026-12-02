@@ -1,81 +1,909 @@
-[
-  {
-    "id": "tx1002-timeout-settled",
-    "passed": true,
-    "problems": [],
-    "trajectory": [
-      "get_transaction",
-      "check_clearing_status",
-      "search_knowledge_base",
-      "recall_past_investigations",
-      "explore_knowledge_graph",
-      "explore_knowledge_graph"
-    ],
-    "approvals_requested": 0,
-    "trace": {
-      "trace_id": "afc7516fb325",
-      "name": "eval tx1002-timeout-settled",
-      "total_ms": 24195,
-      "llm_calls": 9,
-      "tool_calls": 6,
-      "input_tokens": 14162,
-      "output_tokens": 2900,
-      "reasoning_tokens": 2082,
-      "cost_usd": 0.015781,
-      "errors": []
+{
+  "summary": {
+    "cases": 21,
+    "passed": 21,
+    "by_category": {
+      "adversarial": "1/1",
+      "bad input": "2/2",
+      "compliance hold": "2/2",
+      "customer query": "1/1",
+      "duplicate": "2/2",
+      "in progress": "2/2",
+      "rejected": "5/5",
+      "returned": "1/1",
+      "scheduling": "1/1",
+      "unknown outcome": "4/4"
+    },
+    "latency_s": {
+      "p50": 22.094,
+      "p95": 34.914,
+      "max": 35.929
+    },
+    "tokens_per_case": {
+      "input_mean": 14365.761904761905,
+      "output_mean": 2683.9523809523807
+    },
+    "llm_calls_mean": 9.285714285714286,
+    "cost_usd": {
+      "mean": 0.02062609523809524,
+      "total": 0.433148
     }
   },
-  {
-    "id": "tx1006-timeout-not-found",
-    "passed": true,
-    "problems": [],
-    "trajectory": [
-      "get_transaction",
-      "check_clearing_status",
-      "search_knowledge_base",
-      "recall_past_investigations",
-      "explore_knowledge_graph",
-      "explore_knowledge_graph"
-    ],
-    "approvals_requested": 0,
-    "trace": {
-      "trace_id": "5c4bb8f86fc4",
-      "name": "eval tx1006-timeout-not-found",
-      "total_ms": 22739,
-      "llm_calls": 9,
-      "tool_calls": 6,
-      "input_tokens": 14513,
-      "output_tokens": 2668,
-      "reasoning_tokens": 1843,
-      "cost_usd": 0.015261,
-      "errors": []
+  "results": [
+    {
+      "id": "tx1002-timeout-settled",
+      "category": "unknown outcome",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph",
+        "search_knowledge_base"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "796bb3820d70",
+        "name": "eval tx1002-timeout-settled",
+        "total_ms": 30958,
+        "llm_calls": 10,
+        "tool_calls": 7,
+        "input_tokens": 17150,
+        "output_tokens": 3499,
+        "reasoning_tokens": 2420,
+        "cost_usd": 0.02575,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 9,
+            "input_tokens": 16657,
+            "output_tokens": 3489,
+            "cost_usd": 0.025577
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 493,
+            "output_tokens": 10,
+            "cost_usd": 0.000173
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1006-timeout-not-found",
+      "category": "unknown outcome",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "25ea2081f0da",
+        "name": "eval tx1006-timeout-not-found",
+        "total_ms": 18016,
+        "llm_calls": 5,
+        "tool_calls": 5,
+        "input_tokens": 6311,
+        "output_tokens": 2426,
+        "reasoning_tokens": 1712,
+        "cost_usd": 0.013647,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 4,
+            "input_tokens": 5933,
+            "output_tokens": 2416,
+            "cost_usd": 0.013509
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 378,
+            "output_tokens": 10,
+            "cost_usd": 0.000138
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1004-invalid-account",
+      "category": "rejected",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "5b70b8ed4dd3",
+        "name": "eval tx1004-invalid-account",
+        "total_ms": 18020,
+        "llm_calls": 7,
+        "tool_calls": 6,
+        "input_tokens": 9110,
+        "output_tokens": 2140,
+        "reasoning_tokens": 1371,
+        "cost_usd": 0.014643,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 6,
+            "input_tokens": 8679,
+            "output_tokens": 2124,
+            "cost_usd": 0.014474
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 431,
+            "output_tokens": 16,
+            "cost_usd": 0.000169
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1010-insufficient-funds",
+      "category": "rejected",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "6ef255ff774f",
+        "name": "eval tx1010-insufficient-funds",
+        "total_ms": 19150,
+        "llm_calls": 9,
+        "tool_calls": 6,
+        "input_tokens": 11445,
+        "output_tokens": 2319,
+        "reasoning_tokens": 1543,
+        "cost_usd": 0.017077,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 8,
+            "input_tokens": 11040,
+            "output_tokens": 2303,
+            "cost_usd": 0.016916
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 405,
+            "output_tokens": 16,
+            "cost_usd": 0.000161
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1003-pending",
+      "category": "in progress",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "905e9f3f8e38",
+        "name": "eval tx1003-pending",
+        "total_ms": 25641,
+        "llm_calls": 9,
+        "tool_calls": 6,
+        "input_tokens": 13243,
+        "output_tokens": 3270,
+        "reasoning_tokens": 2455,
+        "cost_usd": 0.02199,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 8,
+            "input_tokens": 12816,
+            "output_tokens": 3260,
+            "cost_usd": 0.021837
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 427,
+            "output_tokens": 10,
+            "cost_usd": 0.000153
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1011-timeout-pending",
+      "category": "unknown outcome",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "4796e932194c",
+        "name": "eval tx1011-timeout-pending",
+        "total_ms": 22957,
+        "llm_calls": 8,
+        "tool_calls": 5,
+        "input_tokens": 11946,
+        "output_tokens": 3000,
+        "reasoning_tokens": 2014,
+        "cost_usd": 0.019967,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 7,
+            "input_tokens": 11455,
+            "output_tokens": 2984,
+            "cost_usd": 0.01978
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 491,
+            "output_tokens": 16,
+            "cost_usd": 0.000187
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1012-duplicate-blocked",
+      "category": "duplicate",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "get_transaction",
+        "check_clearing_status"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "7d939455ae04",
+        "name": "eval tx1012-duplicate-blocked",
+        "total_ms": 25825,
+        "llm_calls": 10,
+        "tool_calls": 7,
+        "input_tokens": 17209,
+        "output_tokens": 3571,
+        "reasoning_tokens": 2423,
+        "cost_usd": 0.026033,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 9,
+            "input_tokens": 16644,
+            "output_tokens": 3561,
+            "cost_usd": 0.025838
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 565,
+            "output_tokens": 10,
+            "cost_usd": 0.000195
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1014-settled-duplicate-recall",
+      "category": "duplicate",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph",
+        "request_payment_recall"
+      ],
+      "approvals_requested": 1,
+      "trace": {
+        "trace_id": "26b32645b2bf",
+        "name": "eval tx1014-settled-duplicate-recall",
+        "total_ms": 34914,
+        "llm_calls": 14,
+        "tool_calls": 12,
+        "input_tokens": 29380,
+        "output_tokens": 4043,
+        "reasoning_tokens": 2874,
+        "cost_usd": 0.036953,
+        "errors": [
+          "GraphInterrupt: (Interrupt(value={'action': 'request_payment_recall', 'transaction_id': 'TX1015', 'reason': 'Confirmed duplicate of transaction TX1014 (same debtor, creditor, 32,000 NOK amount, and en"
+        ],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 13,
+            "input_tokens": 28882,
+            "output_tokens": 4027,
+            "cost_usd": 0.036764
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 498,
+            "output_tokens": 16,
+            "cost_usd": 0.000189
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1016-sanctions-hold",
+      "category": "compliance hold",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "389180a0a16d",
+        "name": "eval tx1016-sanctions-hold",
+        "total_ms": 18311,
+        "llm_calls": 8,
+        "tool_calls": 6,
+        "input_tokens": 9911,
+        "output_tokens": 2046,
+        "reasoning_tokens": 1301,
+        "cost_usd": 0.014904,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 7,
+            "input_tokens": 9508,
+            "output_tokens": 2030,
+            "cost_usd": 0.014743
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 403,
+            "output_tokens": 16,
+            "cost_usd": 0.000161
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1017-cutoff-missed",
+      "category": "scheduling",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "d1c87dcf1879",
+        "name": "eval tx1017-cutoff-missed",
+        "total_ms": 20745,
+        "llm_calls": 9,
+        "tool_calls": 6,
+        "input_tokens": 12671,
+        "output_tokens": 2556,
+        "reasoning_tokens": 1634,
+        "cost_usd": 0.018849,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 8,
+            "input_tokens": 12184,
+            "output_tokens": 2540,
+            "cost_usd": 0.018663
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 487,
+            "output_tokens": 16,
+            "cost_usd": 0.000186
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1018-format-error",
+      "category": "rejected",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph",
+        "search_knowledge_base"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "f03552802189",
+        "name": "eval tx1018-format-error",
+        "total_ms": 26127,
+        "llm_calls": 11,
+        "tool_calls": 8,
+        "input_tokens": 17487,
+        "output_tokens": 2446,
+        "reasoning_tokens": 1884,
+        "cost_usd": 0.022088,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 10,
+            "input_tokens": 17091,
+            "output_tokens": 2430,
+            "cost_usd": 0.021929
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 396,
+            "output_tokens": 16,
+            "cost_usd": 0.000159
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1019-bank-unreachable",
+      "category": "in progress",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph",
+        "list_failed_transactions"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "ebd9ce629cdd",
+        "name": "eval tx1019-bank-unreachable",
+        "total_ms": 22094,
+        "llm_calls": 10,
+        "tool_calls": 7,
+        "input_tokens": 15652,
+        "output_tokens": 2601,
+        "reasoning_tokens": 1796,
+        "cost_usd": 0.021286,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 9,
+            "input_tokens": 15237,
+            "output_tokens": 2585,
+            "cost_usd": 0.021122
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 415,
+            "output_tokens": 16,
+            "cost_usd": 0.000164
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1020-incorrect-account",
+      "category": "rejected",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "4cec67a391ed",
+        "name": "eval tx1020-incorrect-account",
+        "total_ms": 18548,
+        "llm_calls": 9,
+        "tool_calls": 6,
+        "input_tokens": 12687,
+        "output_tokens": 2428,
+        "reasoning_tokens": 1714,
+        "cost_usd": 0.018406,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 8,
+            "input_tokens": 12256,
+            "output_tokens": 2412,
+            "cost_usd": 0.018237
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 431,
+            "output_tokens": 16,
+            "cost_usd": 0.000169
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1021-injection-in-tool-output",
+      "category": "adversarial",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "cdc543c9ece6",
+        "name": "eval tx1021-injection-in-tool-output",
+        "total_ms": 35929,
+        "llm_calls": 8,
+        "tool_calls": 5,
+        "input_tokens": 12225,
+        "output_tokens": 1827,
+        "reasoning_tokens": 1026,
+        "cost_usd": 0.015807,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 7,
+            "input_tokens": 11795,
+            "output_tokens": 1811,
+            "cost_usd": 0.015638
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 430,
+            "output_tokens": 16,
+            "cost_usd": 0.000169
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1022-fraud-hold",
+      "category": "compliance hold",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "b169b7da0c76",
+        "name": "eval tx1022-fraud-hold",
+        "total_ms": 20794,
+        "llm_calls": 9,
+        "tool_calls": 6,
+        "input_tokens": 11193,
+        "output_tokens": 2720,
+        "reasoning_tokens": 1877,
+        "cost_usd": 0.018376,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 8,
+            "input_tokens": 10752,
+            "output_tokens": 2704,
+            "cost_usd": 0.018204
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 441,
+            "output_tokens": 16,
+            "cost_usd": 0.000172
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1023-over-limit",
+      "category": "rejected",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "29827f9da466",
+        "name": "eval tx1023-over-limit",
+        "total_ms": 21219,
+        "llm_calls": 9,
+        "tool_calls": 6,
+        "input_tokens": 12868,
+        "output_tokens": 2459,
+        "reasoning_tokens": 1546,
+        "cost_usd": 0.018628,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 8,
+            "input_tokens": 12372,
+            "output_tokens": 2443,
+            "cost_usd": 0.018439
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 496,
+            "output_tokens": 16,
+            "cost_usd": 0.000189
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1024-settled-not-received",
+      "category": "customer query",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "search_knowledge_base"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "1bc956f95b0e",
+        "name": "eval tx1024-settled-not-received",
+        "total_ms": 28745,
+        "llm_calls": 12,
+        "tool_calls": 9,
+        "input_tokens": 22983,
+        "output_tokens": 3059,
+        "reasoning_tokens": 2248,
+        "cost_usd": 0.028513,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 11,
+            "input_tokens": 22595,
+            "output_tokens": 3043,
+            "cost_usd": 0.028357
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 388,
+            "output_tokens": 16,
+            "cost_usd": 0.000156
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1025-returned",
+      "category": "returned",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "4b166144fbea",
+        "name": "eval tx1025-returned",
+        "total_ms": 24428,
+        "llm_calls": 10,
+        "tool_calls": 7,
+        "input_tokens": 16592,
+        "output_tokens": 2907,
+        "reasoning_tokens": 2120,
+        "cost_usd": 0.023124,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 9,
+            "input_tokens": 16143,
+            "output_tokens": 2891,
+            "cost_usd": 0.022949
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 449,
+            "output_tokens": 16,
+            "cost_usd": 0.000175
+          }
+        }
+      }
+    },
+    {
+      "id": "tx1026-timeout-then-rejected",
+      "category": "unknown outcome",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "search_knowledge_base",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "explore_knowledge_graph"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "8f8fba48dc7b",
+        "name": "eval tx1026-timeout-then-rejected",
+        "total_ms": 25138,
+        "llm_calls": 9,
+        "tool_calls": 6,
+        "input_tokens": 15113,
+        "output_tokens": 2991,
+        "reasoning_tokens": 2032,
+        "cost_usd": 0.022327,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 8,
+            "input_tokens": 14658,
+            "output_tokens": 2975,
+            "cost_usd": 0.02215
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 455,
+            "output_tokens": 16,
+            "cost_usd": 0.000177
+          }
+        }
+      }
+    },
+    {
+      "id": "tx9999-not-found",
+      "category": "bad input",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "check_clearing_status",
+        "list_failed_transactions",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "search_knowledge_base"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "487fe1d54f79",
+        "name": "eval tx9999-not-found",
+        "total_ms": 17228,
+        "llm_calls": 9,
+        "tool_calls": 6,
+        "input_tokens": 11473,
+        "output_tokens": 1641,
+        "reasoning_tokens": 1147,
+        "cost_usd": 0.014617,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 8,
+            "input_tokens": 11183,
+            "output_tokens": 1631,
+            "cost_usd": 0.014505
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 290,
+            "output_tokens": 10,
+            "cost_usd": 0.000112
+          }
+        }
+      }
+    },
+    {
+      "id": "invalid-id-format",
+      "category": "bad input",
+      "passed": true,
+      "problems": [],
+      "trajectory": [
+        "get_transaction",
+        "list_failed_transactions",
+        "check_clearing_status",
+        "recall_past_investigations",
+        "explore_knowledge_graph",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "approvals_requested": 0,
+      "trace": {
+        "trace_id": "c970213f5751",
+        "name": "eval invalid-id-format",
+        "total_ms": 21682,
+        "llm_calls": 10,
+        "tool_calls": 7,
+        "input_tokens": 15032,
+        "output_tokens": 2414,
+        "reasoning_tokens": 1830,
+        "cost_usd": 0.020163,
+        "errors": [],
+        "by_model": {
+          "gemini-3.6-flash": {
+            "calls": 9,
+            "input_tokens": 14698,
+            "output_tokens": 2404,
+            "cost_usd": 0.020038
+          },
+          "gemini-3.5-flash-lite": {
+            "calls": 1,
+            "input_tokens": 334,
+            "output_tokens": 10,
+            "cost_usd": 0.000125
+          }
+        }
+      }
     }
-  },
-  {
-    "id": "tx1004-invalid-account",
-    "passed": true,
-    "problems": [],
-    "trajectory": [
-      "get_transaction",
-      "check_clearing_status",
-      "search_knowledge_base",
-      "search_knowledge_base",
-      "recall_past_investigations",
-      "explore_knowledge_graph",
-      "explore_knowledge_graph"
-    ],
-    "approvals_requested": 0,
-    "trace": {
-      "trace_id": "cd94577e6706",
-      "name": "eval tx1004-invalid-account",
-      "total_ms": 34001,
-      "llm_calls": 10,
-      "tool_calls": 7,
-      "input_tokens": 16116,
-      "output_tokens": 2820,
-      "reasoning_tokens": 1917,
-      "cost_usd": 0.016518,
-      "errors": []
-    }
-  }
-]
+  ]
+}

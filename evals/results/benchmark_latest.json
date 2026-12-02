@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-02",
+  "repeats": 2,
+  "note": "sequential, cold (no semantic cache), single user",
+  "report": {
+    "ask": {
+      "gemini-3.6-flash": {
+        "requests": 48,
+        "quality_ok_rate": 1.0,
+        "latency_s": {
+          "n": 48,
+          "mean": 10.698,
+          "p50": 10.01,
+          "p95": 13.547,
+          "max": 31.408
+        },
+        "input_tokens_mean": 1240.4583333333333,
+        "output_tokens_mean": 1451.875,
+        "llm_calls_mean": 2.0,
+        "cost_usd_mean": 0.006374791666666667,
+        "errors": 0,
+        "cost_usd_per_1k": 6.374791666666667,
+        "retrieval_ms": {
+          "n": 48,
+          "mean": 422.33290185443667,
+          "p50": 413.2952500367537,
+          "p95": 499.7348329052329,
+          "max": 513.5903749614954
+        }
+      },
+      "gemini-3.5-flash-lite": {
+        "requests": 48,
+        "quality_ok_rate": 1.0,
+        "latency_s": {
+          "n": 48,
+          "mean": 2.4088541666666665,
+          "p50": 2.291,
+          "p95": 3.344,
+          "max": 3.822
+        },
+        "input_tokens_mean": 1245.8333333333333,
+        "output_tokens_mean": 323.7708333333333,
+        "llm_calls_mean": 2.0,
+        "cost_usd_mean": 0.0011831666666666668,
+        "errors": 0,
+        "cost_usd_per_1k": 1.1831666666666667,
+        "retrieval_ms": {
+          "n": 48,
+          "mean": 324.23235933917266,
+          "p50": 303.4098750213161,
+          "p95": 430.25941704399884,
+          "max": 504.3138340115547
+        }
+      }
+    },
+    "classify": {
+      "gemini-3.6-flash": {
+        "requests": 12,
+        "quality_ok_rate": 1.0,
+        "latency_s": {
+          "n": 12,
+          "mean": 4.715916666666667,
+          "p50": 4.412,
+          "p95": 7.305,
+          "max": 7.305
+        },
+        "input_tokens_mean": 278.1666666666667,
+        "output_tokens_mean": 731.1666666666666,
+        "llm_calls_mean": 1.0,
+        "cost_usd_mean": 0.0029505,
+        "errors": 0,
+        "cost_usd_per_1k": 2.9505
+      },
+      "gemini-3.5-flash-lite": {
+        "requests": 12,
+        "quality_ok_rate": 1.0,
+        "latency_s": {
+          "n": 12,
+          "mean": 0.9286666666666666,
+          "p50": 0.919,
+          "p95": 1.126,
+          "max": 1.126
+        },
+        "input_tokens_mean": 278.1666666666667,
+        "output_tokens_mean": 129.66666666666666,
+        "llm_calls_mean": 1.0,
+        "cost_usd_mean": 0.0004076666666666667,
+        "errors": 0,
+        "cost_usd_per_1k": 0.4076666666666667
+      }
+    }
+  }
+}

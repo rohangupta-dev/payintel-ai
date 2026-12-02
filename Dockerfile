@@ -11,6 +11,7 @@ RUN uv sync --frozen --no-dev
 
 COPY data ./data
 COPY evals ./evals
+COPY config ./config
 
 # Run as a non-root user.
 RUN useradd --create-home appuser && chown -R appuser /app

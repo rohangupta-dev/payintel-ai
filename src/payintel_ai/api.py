@@ -21,7 +21,7 @@ from langgraph.types import Command
 from pydantic import BaseModel
 
 from payintel_ai.observability.tracer import Tracer
-from payintel_ai.security.guards import check_input, check_resend_advice
+from payintel_ai.security.guards import check_input, check_resend_advice, remove_untrusted_links
 
 PROMPT_VERSION = "rag-answer-v1"
 
@@ -134,7 +134,9 @@ def ask(req: AskRequest) -> AskResponse:
         fallback=fallback_model(),
     )
 
-    notes = guard.issues + check_resend_advice(result.answer).issues
+    links = remove_untrusted_links(result.answer)
+    result.answer = links.text
+    notes = guard.issues + links.issues + check_resend_advice(result.answer).issues
     sources = [
         Source(n=n, file=chunks[n - 1].metadata["source"], section=chunks[n - 1].metadata.get("section", ""))
         for n in result.cited_sources if 1 <= n <= len(chunks)

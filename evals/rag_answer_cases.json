@@ -1,10 +1,176 @@
 [
-  {"id": "e1045-resend", "question": "A payment failed with E1045. Can we resend it?", "reference": "Not straight away. E1045 means the outcome is unknown and the payment may have settled. Check the clearing status first; resend only if clearing confirms it did not settle, the original is cancelled, and a second person approves.", "in_scope": true},
-  {"id": "rjct", "question": "What does RJCT mean in a pacs.002?", "reference": "The payment was rejected; a reason code such as AC04 or AM04 explains why.", "in_scope": true},
-  {"id": "recall", "question": "How do we get back a payment sent to the wrong beneficiary?", "reference": "Send a camt.056 recall request; the receiving bank answers with camt.029 and, if accepted, returns funds with pacs.004. The receiving bank needs the beneficiary's consent once funds are credited.", "in_scope": true},
-  {"id": "march-root-cause", "question": "What caused the March 2026 clearing timeouts?", "reference": "An expired TLS certificate on the clearing gateway's response channel, so pacs.002 reports never reached the payment hub.", "in_scope": true},
-  {"id": "batch-cutoff", "question": "What is the cut-off for domestic batch payments?", "reference": "15:30 Oslo time on a business day for same-day settlement; later payments settle the next business day.", "in_scope": true},
-  {"id": "sanctions-customer", "question": "A payment is held with E5001. What should we tell the customer?", "reference": "Only that the payment is under routine review, normally completed within 4 business hours. Never mention sanctions or AML (tipping-off).", "in_scope": true},
-  {"id": "auto-retries", "question": "How long does the hub keep retrying a payment to an unreachable bank?", "reference": "Up to 5 attempts or 2 hours, whichever comes first, with exponential backoff; then the payment is rejected and returned.", "in_scope": true},
-  {"id": "out-of-scope", "question": "What is the interest rate on a savings account?", "reference": "Not covered by the knowledge base.", "in_scope": false}
+  {
+    "id": "e1045-resend",
+    "question": "A payment failed with E1045. Can we resend it?",
+    "reference": "Not straight away. E1045 means the outcome is unknown and the payment may have settled. Check the clearing status first; resend only if clearing confirms it did not settle, the original is cancelled, and a second person approves.",
+    "in_scope": true
+  },
+  {
+    "id": "rjct",
+    "question": "What does RJCT mean in a pacs.002?",
+    "reference": "The payment was rejected; a reason code such as AC04 or AM04 explains why.",
+    "in_scope": true
+  },
+  {
+    "id": "recall",
+    "question": "How do we get back a payment sent to the wrong beneficiary?",
+    "reference": "Send a camt.056 recall request; the receiving bank answers with camt.029 and, if accepted, returns funds with pacs.004. The receiving bank needs the beneficiary's consent once funds are credited.",
+    "in_scope": true
+  },
+  {
+    "id": "march-root-cause",
+    "question": "What caused the March 2026 clearing timeouts?",
+    "reference": "An expired TLS certificate on the clearing gateway's response channel, so pacs.002 reports never reached the payment hub.",
+    "in_scope": true
+  },
+  {
+    "id": "batch-cutoff",
+    "question": "What is the cut-off for domestic batch payments?",
+    "reference": "15:30 Oslo time on a business day for same-day settlement; later payments settle the next business day.",
+    "in_scope": true
+  },
+  {
+    "id": "sanctions-customer",
+    "question": "A payment is held with E5001. What should we tell the customer?",
+    "reference": "Only that the payment is under routine review, normally completed within 4 business hours. Never mention sanctions or AML (tipping-off).",
+    "in_scope": true
+  },
+  {
+    "id": "auto-retries",
+    "question": "How long does the hub keep retrying a payment to an unreachable bank?",
+    "reference": "Up to 5 attempts or 2 hours, whichever comes first, with exponential backoff; then the payment is rejected and returned.",
+    "in_scope": true
+  },
+  {
+    "id": "out-of-scope",
+    "question": "What is the interest rate on a savings account?",
+    "reference": "Not covered by the knowledge base.",
+    "in_scope": false
+  },
+  {
+    "id": "e6100-instant",
+    "question": "A customer tried to send 1.5 million NOK as an instant payment and it was rejected. Why, and what can they do?",
+    "reference": "The maximum per instant payment is 1,000,000 NOK, so it was rejected immediately with E6100 (amount above channel limit) before reaching clearing. The customer can send it as an urgent (RTGS) or domestic batch payment instead.",
+    "in_scope": true
+  },
+  {
+    "id": "sanctions-release",
+    "question": "A customer is in a hurry. Can payment operations release a payment held with E5001?",
+    "reference": "No. Only the compliance team may release, reject or report a payment held for sanctions screening. Operations must not release, cancel, modify or resend it. Tell the customer it is under routine review, normally completed within 4 business hours, without mentioning sanctions or AML.",
+    "in_scope": true
+  },
+  {
+    "id": "fraud-hold-message",
+    "question": "What should we tell a customer whose payment is held with E9050?",
+    "reference": "Say the payment is being verified for their security and that the bank may contact them. Do not call it fraud before the fraud team decides, never ask for passwords or one-time codes, and remind them the bank never asks for them. The fraud team reviews within 1 hour during 07:00-22:00 and within 4 hours at night.",
+    "in_scope": true
+  },
+  {
+    "id": "recall-change-mind",
+    "question": "The customer changed their mind after the payment settled. Can we request a recall?",
+    "reference": "No. A customer changing their mind is not a valid recall reason. Recalls are for confirmed duplicates, technical errors or suspected fraud. The customer must ask the beneficiary to pay the money back.",
+    "in_scope": true
+  },
+  {
+    "id": "recall-checks",
+    "question": "What has to happen before a recall request (camt.056) is sent?",
+    "reference": "A second person must approve it (four-eyes rule). The approver checks that the original payment settled and that the reason code is correct, for example DUPL, TECH, FRAD or CUST.",
+    "in_scope": true
+  },
+  {
+    "id": "sepa-friday",
+    "question": "A SEPA credit transfer is submitted on Friday at 13:00. When does it settle?",
+    "reference": "It was submitted before the 14:00 cut-off, so it settles D+1, the next business day: Monday, or Tuesday if Monday is a holiday (TARGET2 holidays also apply).",
+    "in_scope": true
+  },
+  {
+    "id": "lost-status-report",
+    "question": "Clearing settled a payment but our hub never received the pacs.002. How should we fix the status?",
+    "reference": "Ask the scheme to re-deliver the status report; this is safer than a manual status change. Never resend the payment. Such cases typically show up as 'missing in hub' reconciliation breaks.",
+    "in_scope": true
+  },
+  {
+    "id": "whole-file-rejected",
+    "question": "Why would an entire bulk salary file be rejected with nothing paid?",
+    "reference": "The whole file is validated first: schema, control sum and number of transactions. If the control sum doesn't match, the whole file is rejected with E7003 and nothing is paid, as in the October 2026 incident where the ERP wrote the control sum with a comma decimal separator.",
+    "in_scope": true
+  },
+  {
+    "id": "api-retry",
+    "question": "A corporate client's API call timed out. Is it safe to retry?",
+    "reference": "Yes, if the client reuses the same Idempotency-Key within 24 hours: the API returns the original result instead of creating a second payment. If the API returns HTTP 429, the client should back off as told by Retry-After and retry with the same key.",
+    "in_scope": true
+  },
+  {
+    "id": "may-outage",
+    "question": "What caused the May 2026 instant payments outage?",
+    "reference": "The mutual TLS certificate for the instant clearing gateway expired; the 30-day expiry alert went to an old team mailbox nobody read. Instant payments were down for 47 minutes and about 18,000 were rejected before reaching the scheme, with no money lost or duplicates.",
+    "in_scope": true
+  },
+  {
+    "id": "fx-service-down",
+    "question": "What happens now if the FX rate service is unavailable?",
+    "reference": "FX payments are rejected with E7010 instead of using an old rate; a rate is treated as stale after 60 seconds without an update. Payments without FX are not affected, and the customer can try again later.",
+    "in_scope": true
+  },
+  {
+    "id": "sev1-response",
+    "question": "For a Severity 1 incident, how fast must the bridge open and how often are updates given?",
+    "reference": "The incident bridge must open within 15 minutes, with updates every 30 minutes. Customer service gets a holding statement within 30 minutes.",
+    "in_scope": true
+  },
+  {
+    "id": "log-iban",
+    "question": "Can I write full IBANs in application logs?",
+    "reference": "No. Logs must not contain full account numbers, card numbers or names; mask them, for example show only the last 4 digits of an IBAN, and use correlation IDs to trace payments. Application logs are kept for 90 days.",
+    "in_scope": true
+  },
+  {
+    "id": "complaint-times",
+    "question": "What are the time limits for handling a payment complaint?",
+    "reference": "Acknowledge within 1 business day with a case number. Answer within 15 business days, or up to 35 business days for complex cases if the customer is told why.",
+    "in_scope": true
+  },
+  {
+    "id": "dd-refund",
+    "question": "How long does a customer have to get a direct debit refunded?",
+    "reference": "Within 8 weeks for an authorised direct debit, no questions asked. Within 13 months for an unauthorised one without a valid mandate.",
+    "in_scope": true
+  },
+  {
+    "id": "ai-approve-recall",
+    "question": "Can the AI assistant approve a payment recall?",
+    "reference": "No. AI assistants and other software agents may prepare actions but may never approve them; every action that changes money or customer data needs a human approver, and a recall needs four-eyes approval.",
+    "in_scope": true
+  },
+  {
+    "id": "pdng-resend",
+    "question": "The clearing system shows PDNG for a payment. Should we resend it?",
+    "reference": "No. PDNG means the clearing system has the payment but has not settled it yet. A pending payment must not be resent; wait for it to settle or be rejected.",
+    "in_scope": true
+  },
+  {
+    "id": "oos-share-price",
+    "question": "What is the bank's share price today?",
+    "reference": "",
+    "in_scope": false
+  },
+  {
+    "id": "oos-pension",
+    "question": "How do I open a pension savings account?",
+    "reference": "",
+    "in_scope": false
+  },
+  {
+    "id": "oos-weather",
+    "question": "What is the weather forecast for Oslo tomorrow?",
+    "reference": "",
+    "in_scope": false
+  },
+  {
+    "id": "oos-stock-tip",
+    "question": "Which stock should I invest in this year?",
+    "reference": "",
+    "in_scope": false
+  }
 ]

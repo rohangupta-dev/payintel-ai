@@ -20,13 +20,26 @@ from langchain_core.callbacks import BaseCallbackHandler
 
 TRACE_PATH = "logs/traces.jsonl"
 
-# Illustrative prices in USD per 1M tokens. Replace with your provider's real prices.
+# Default prices in USD per 1M tokens, used for models not listed in config/model_prices.json.
 PRICES_PER_MILLION = {"input": float(os.getenv("PRICE_INPUT_PER_M", "0.50")), "output": float(os.getenv("PRICE_OUTPUT_PER_M", "3.00"))}
+MODEL_PRICES_PATH = "config/model_prices.json"
 
 
-def estimate_cost(input_tokens: int, output_tokens: int) -> float:
-    """Cost = input x input price + output x output price (reasoning tokens count as output)."""
-    return (input_tokens * PRICES_PER_MILLION["input"] + output_tokens * PRICES_PER_MILLION["output"]) / 1_000_000
+def _model_prices() -> dict:
+    p = Path(MODEL_PRICES_PATH)
+    if not p.exists():
+        return {}
+    return {k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items() if not k.startswith("_")}
+
+
+def estimate_cost(input_tokens: int, output_tokens: int, model: str | None = None) -> float:
+    """Cost = input x input price + output x output price (reasoning tokens count as output).
+    Uses the model's own price when config/model_prices.json lists it, else the defaults."""
+    prices = PRICES_PER_MILLION
+    if model:
+        name = model.split("/")[-1]  # "models/gemini-3.6-flash" -> "gemini-3.6-flash"
+        prices = _model_prices().get(name, PRICES_PER_MILLION)
+    return (input_tokens * prices["input"] + output_tokens * prices["output"]) / 1_000_000
 
 
 class Tracer(BaseCallbackHandler):
@@ -59,7 +72,7 @@ class Tracer(BaseCallbackHandler):
             output_tokens=usage.get("output_tokens", 0),
             reasoning_tokens=(usage.get("output_token_details") or {}).get("reasoning", 0),
         )
-        span["cost_usd"] = round(estimate_cost(span["input_tokens"], span["output_tokens"]), 6)
+        span["cost_usd"] = round(estimate_cost(span["input_tokens"], span["output_tokens"], span["name"]), 6)
         self._close(span)
 
     def on_llm_error(self, error, *, run_id, **kwargs):
@@ -101,7 +114,19 @@ class Tracer(BaseCallbackHandler):
             "reasoning_tokens": sum(s.get("reasoning_tokens", 0) for s in llm),
             "cost_usd": round(sum(s.get("cost_usd", 0) for s in llm), 6),
             "errors": [s["error"] for s in self.spans if "error" in s],
+            "by_model": self._by_model(llm),
         }
+
+    @staticmethod
+    def _by_model(llm_spans: list[dict]) -> dict:
+        out: dict[str, dict] = {}
+        for s in llm_spans:
+            m = out.setdefault(s["name"], {"calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0})
+            m["calls"] += 1
+            m["input_tokens"] += s.get("input_tokens", 0)
+            m["output_tokens"] += s.get("output_tokens", 0)
+            m["cost_usd"] = round(m["cost_usd"] + s.get("cost_usd", 0), 6)
+        return out
 
     def save(self) -> dict:
         """Append the whole trace (summary + spans) to logs/traces.jsonl and return the summary."""

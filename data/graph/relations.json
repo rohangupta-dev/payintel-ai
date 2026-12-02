@@ -27,6 +27,17 @@
     ["camt.056", "ANSWERED_BY", "camt.029"],
     ["camt.029", "MAY_BE_FOLLOWED_BY", "pacs.004"],
     ["pacs.008", "ACKNOWLEDGED_BY", "missing pacs.002"],
-    ["pain.001", "PRODUCES", "pacs.008"]
+    ["pain.001", "PRODUCES", "pacs.008"],
+    ["E6100", "DOCUMENTED_IN", "payment_limits_policy"],
+    ["E6100", "DOCUMENTED_IN", "instant_payments_runbook"],
+    ["E9050", "DOCUMENTED_IN", "fraud_detection_procedure"],
+    ["E9050", "DECIDED_BY", "fraud team"],
+    ["E7010", "DOCUMENTED_IN", "fx_payments_policy"],
+    ["incident 2026-09 FX rate error", "LED_TO", "E7010"],
+    ["incident 2026-05 instant outage", "CAUSED_BY", "expired gateway certificate"],
+    ["incident 2026-10 bulk file rejected", "CAUSED", "E7003"],
+    ["E4010", "RELEASED_WITH", "four-eyes approval"],
+    ["camt.056", "REQUIRES", "four-eyes approval"],
+    ["E5001", "DECIDED_BY", "compliance team"]
   ]
 }

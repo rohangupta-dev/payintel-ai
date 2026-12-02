@@ -15,6 +15,9 @@ Metrics (per question, then averaged):
 Precision and recall pull against each other: a bigger k finds more evidence
 (recall up) but adds more noise (precision down). Note: most questions here have
 only 1-2 relevant documents, so Precision@3 has a ceiling of 33-67%.
+
+Each case has a `type` (direct, paraphrase, exact-code, multi-doc, original) so results
+can be broken down: BM25 should win on exact codes, vectors on paraphrases.
 """
 
 import json
@@ -59,7 +62,7 @@ def evaluate(retriever, cases: list[dict], k: int = K) -> dict:
     """Return average metrics per mode, plus the per-question first-relevant rank."""
     report: dict = {}
     for mode in MODES:
-        hits, precisions, recalls, rrs, per_case = [], [], [], [], {}
+        hits, precisions, recalls, rrs, per_case, by_type = [], [], [], [], {}, {}
         for case in cases:
             # Retrieve extra chunks: several chunks can come from the same file.
             retrieved = sources_in_order(retriever.retrieve(case["question"], k=k * 3, mode=mode))
@@ -69,12 +72,14 @@ def evaluate(retriever, cases: list[dict], k: int = K) -> dict:
             recalls.append(recall_at_k(retrieved, case["relevant_sources"], k))
             rrs.append(rr)
             per_case[case["id"]] = round(1 / rr) if rr else None  # rank of first relevant source
+            by_type.setdefault(case.get("type", "other"), []).append(hits[-1])
         n = len(cases)
         report[mode] = {
             "hit@3": sum(hits) / n,
             "precision@3": sum(precisions) / n,
             f"recall@{k}": sum(recalls) / n,
             "mrr": sum(rrs) / n,
+            "hit@3_by_type": {t: sum(v) / len(v) for t, v in sorted(by_type.items())},
             "first_relevant_rank": per_case,
         }
     return report
@@ -86,11 +91,18 @@ def main() -> None:
     cases = json.loads(Path(CASES_PATH).read_text(encoding="utf-8"))
     report = evaluate(load_retriever(), cases)
 
-    print(f"{len(cases)} questions, relevance judged by source document\n")
+    n_docs = len(list(Path("data/kb").glob("*.md")))
+    print(f"{len(cases)} questions over {n_docs} documents, relevance judged by source document\n")
     print(f"{'mode':<8} {'Hit@3':>7} {'Prec@3':>7} {'Recall@' + str(K):>9} {'MRR':>6}")
     for mode in MODES:
         m = report[mode]
         print(f"{mode:<8} {m['hit@3']:>7.0%} {m['precision@3']:>7.0%} {m[f'recall@{K}']:>9.0%} {m['mrr']:>6.2f}")
+
+    types = sorted(report[MODES[0]]["hit@3_by_type"])
+    counts = {t: sum(c.get("type", "other") == t for c in cases) for t in types}
+    print(f"\nHit@3 by question type\n{'type':<14}{'n':>4}" + "".join(f"{mode:>8}" for mode in MODES))
+    for t in types:
+        print(f"{t:<14}{counts[t]:>4}" + "".join(f"{report[mode]['hit@3_by_type'][t]:>8.0%}" for mode in MODES))
 
     print("\nRank of the first relevant source per question (- = not found):")
     print(f"{'question':<28}" + "".join(f"{mode:>8}" for mode in MODES))
@@ -100,7 +112,7 @@ def main() -> None:
 
     Path(RESULTS_PATH).parent.mkdir(parents=True, exist_ok=True)
     Path(RESULTS_PATH).write_text(
-        json.dumps({"date": date.today().isoformat(), "k": K, "report": report}, indent=2), encoding="utf-8"
+        json.dumps({"date": date.today().isoformat(), "k": K, "n_questions": len(cases), "n_documents": n_docs, "report": report}, indent=2), encoding="utf-8"
     )
     print(f"\nSaved to {RESULTS_PATH}")
 
