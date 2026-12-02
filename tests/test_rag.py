@@ -7,7 +7,7 @@ keyword search, fusion, metrics and prompt building, not the embedding model.
 from langchain_core.runnables import RunnableLambda
 
 from payintel_ai.rag.answer import RagAnswer, answer
-from payintel_ai.rag.eval_retrieval import hit_at_k, recall_at_k, reciprocal_rank
+from payintel_ai.rag.eval_retrieval import hit_at_k, precision_at_k, recall_at_k, reciprocal_rank
 from payintel_ai.rag.ingest import chunk_documents, load_documents
 from payintel_ai.rag.retrieval import BM25Index, Retriever, rrf_fuse, tokenize
 
@@ -96,3 +96,10 @@ def test_answer_prompt_numbers_and_delimits_sources():
     assert '<source n="1"' in prompt and '<source n="2"' in prompt
     assert "ONLY the numbered sources" in prompt
     assert prompt.index("ONLY the numbered sources") < prompt.index("Question: What is E1045?")
+
+
+def test_precision_at_k_counts_noise_in_top_k():
+    retrieved = ["a.md", "b.md", "c.md", "d.md"]
+    assert precision_at_k(retrieved, ["a.md", "c.md"], 2) == 0.5   # 1 of top 2 relevant
+    assert precision_at_k(retrieved, ["a.md", "c.md"], 4) == 0.5   # 2 of top 4 relevant
+    assert precision_at_k(retrieved, ["z.md"], 3) == 0.0

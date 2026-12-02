@@ -8,8 +8,13 @@ Most RAG failures in production are retrieval failures, so this is measured firs
 
 Metrics (per question, then averaged):
   Hit@k     - 1 if ANY relevant source is in the top k, else 0
-  Recall@k  - share of the relevant sources found in the top k
+  Precision@k - share of the top k results that are relevant (noise in the context)
+  Recall@k  - share of the relevant sources found in the top k (missing evidence)
   MRR       - 1 / rank of the first relevant result (1.0 = first, 0.5 = second, ...)
+
+Precision and recall pull against each other: a bigger k finds more evidence
+(recall up) but adds more noise (precision down). Note: most questions here have
+only 1-2 relevant documents, so Precision@3 has a ceiling of 33-67%.
 """
 
 import json
@@ -35,6 +40,10 @@ def hit_at_k(retrieved: list[str], relevant: list[str], k: int) -> float:
     return 1.0 if set(retrieved[:k]) & set(relevant) else 0.0
 
 
+def precision_at_k(retrieved: list[str], relevant: list[str], k: int) -> float:
+    return len(set(retrieved[:k]) & set(relevant)) / k if k else 0.0
+
+
 def recall_at_k(retrieved: list[str], relevant: list[str], k: int) -> float:
     return len(set(retrieved[:k]) & set(relevant)) / len(relevant) if relevant else 0.0
 
@@ -50,18 +59,20 @@ def evaluate(retriever, cases: list[dict], k: int = K) -> dict:
     """Return average metrics per mode, plus the per-question first-relevant rank."""
     report: dict = {}
     for mode in MODES:
-        hits, recalls, rrs, per_case = [], [], [], {}
+        hits, precisions, recalls, rrs, per_case = [], [], [], [], {}
         for case in cases:
             # Retrieve extra chunks: several chunks can come from the same file.
             retrieved = sources_in_order(retriever.retrieve(case["question"], k=k * 3, mode=mode))
             rr = reciprocal_rank(retrieved, case["relevant_sources"])
             hits.append(hit_at_k(retrieved, case["relevant_sources"], 3))
+            precisions.append(precision_at_k(retrieved, case["relevant_sources"], 3))
             recalls.append(recall_at_k(retrieved, case["relevant_sources"], k))
             rrs.append(rr)
             per_case[case["id"]] = round(1 / rr) if rr else None  # rank of first relevant source
         n = len(cases)
         report[mode] = {
             "hit@3": sum(hits) / n,
+            "precision@3": sum(precisions) / n,
             f"recall@{k}": sum(recalls) / n,
             "mrr": sum(rrs) / n,
             "first_relevant_rank": per_case,
@@ -76,10 +87,10 @@ def main() -> None:
     report = evaluate(load_retriever(), cases)
 
     print(f"{len(cases)} questions, relevance judged by source document\n")
-    print(f"{'mode':<8} {'Hit@3':>7} {'Recall@' + str(K):>9} {'MRR':>6}")
+    print(f"{'mode':<8} {'Hit@3':>7} {'Prec@3':>7} {'Recall@' + str(K):>9} {'MRR':>6}")
     for mode in MODES:
         m = report[mode]
-        print(f"{mode:<8} {m['hit@3']:>7.0%} {m[f'recall@{K}']:>9.0%} {m['mrr']:>6.2f}")
+        print(f"{mode:<8} {m['hit@3']:>7.0%} {m['precision@3']:>7.0%} {m[f'recall@{K}']:>9.0%} {m['mrr']:>6.2f}")
 
     print("\nRank of the first relevant source per question (- = not found):")
     print(f"{'question':<28}" + "".join(f"{mode:>8}" for mode in MODES))
