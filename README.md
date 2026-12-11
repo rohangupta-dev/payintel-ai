@@ -37,6 +37,34 @@ flowchart LR
   AG --> RP[Report] --> CR[Compliance reviewer] --> M[(Memory)]
 ```
 
+### Agent design (generated from the code)
+
+The investigation agent is a LangGraph graph (`src/payintel_ai/agent/graph.py`). Solid arrows are fixed edges decided by code; dotted arrows are conditional edges decided at runtime.
+
+```mermaid
+graph TD;
+    __start__([start]) --> investigator;
+    investigator -.-> tools;
+    investigator -.-> write_report;
+    tools --> investigator;
+    write_report --> compliance_review;
+    compliance_review -.-> write_report;
+    compliance_review -.-> remember;
+    remember --> __end__([end]);
+    tools["tools<br/><small>get_transaction, list_failed_transactions, check_clearing_status, search_knowledge_base, recall_past_investigations, explore_knowledge_graph, request_payment_recall ⏸️</small>"]
+```
+
+- **ReAct loop:** `investigator ⇄ tools` until the model gives a final answer or `MAX_STEPS = 12` is reached (then it escalates with `needs_human_review`).
+- **Human approval:** the only write tool, `request_payment_recall`, calls `interrupt()` and pauses the graph until a person approves or rejects. There is no tool that resends a payment.
+- **Evaluator–optimizer loop:** `compliance_review` runs deterministic guards and an LLM reviewer; a failing report gets one revision, then escalates.
+- **Checkpointing:** in-memory for the demo; production would use a persistent (Postgres) checkpointer so paused approvals survive restarts.
+
+Regenerate the diagram from the code:
+
+```bash
+uv run python -c "from unittest.mock import MagicMock; from payintel_ai.agent.graph import build_graph; print(build_graph(MagicMock(), review_model=MagicMock()).get_graph().draw_mermaid())"
+```
+
 PayIntel inside n8n, through its [community node](integrations/n8n-nodes-payintel):
 
 ![PayIntel nodes in an n8n workflow](docs/n8n-workflow.png)
