@@ -58,6 +58,7 @@ graph TD;
 - **Human approval:** the only write tool, `request_payment_recall`, calls `interrupt()` and pauses the graph until a person approves or rejects. There is no tool that resends a payment.
 - **Evaluator–optimizer loop:** `compliance_review` runs deterministic guards and an LLM reviewer; a failing report gets one revision, then escalates.
 - **Checkpointing:** in-memory for the demo; production would use a persistent (Postgres) checkpointer so paused approvals survive restarts.
+- **Long-term memory:** each finished investigation is saved to a LangGraph store (namespace `("payments-ops", "cases")` → key = transaction ID), persisted to a file here and swappable for a `PostgresStore` in production. Saves are deterministic (no extra LLM call) and namespaces keep teams or clients apart; the agent recalls past cases through the `recall_past_investigations` tool.
 
 Regenerate the diagram from the code:
 

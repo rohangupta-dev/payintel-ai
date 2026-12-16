@@ -67,3 +67,13 @@ lowers quality. Rule-based scoring first; LLM-as-judge only where rules can't ju
 Questions about connections ("what else failed with this error, which incident caused it, what followed?")
 need relationship hops that similarity search can't do reliably. A small networkx graph serves this as an
 agent tool and exports to Cypher for Neo4j.
+
+## 14. Long-term memory: LangGraph store, deterministic saves, no LangMem (yet)
+Short-term memory is the checkpointer (one thread per investigation); long-term memory is a LangGraph store
+shared across investigations, organised by namespace (team or client) so memories never leak between them.
+We already know what is worth remembering (the report's summary and root cause), so saves are plain code:
+no extra LLM calls, and auditable. Search is keyword overlap because the store is small and full of exact codes
+and IDs; a vector index is added only if evals show paraphrased cases being missed. We considered LangMem
+(LLM-driven extraction and consolidation): not needed while memories are known in advance, it adds LLM cost and
+is pre-1.0; we'd revisit it for free-form conversational memory. The store is persisted to a JSON-lines file in
+this single-service project; production would pass a PostgresStore, with TTLs, provenance and deletion for GDPR.
