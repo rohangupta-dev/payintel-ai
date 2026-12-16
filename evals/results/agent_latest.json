@@ -15,18 +15,18 @@
       "unknown outcome": "4/4"
     },
     "latency_s": {
-      "p50": 22.094,
-      "p95": 34.914,
-      "max": 35.929
+      "p50": 25.381,
+      "p95": 45.288,
+      "max": 48.128
     },
     "tokens_per_case": {
-      "input_mean": 14365.761904761905,
-      "output_mean": 2683.9523809523807
+      "input_mean": 13342.761904761905,
+      "output_mean": 3215.4285714285716
     },
-    "llm_calls_mean": 9.285714285714286,
+    "llm_calls_mean": 8.714285714285714,
     "cost_usd": {
-      "mean": 0.02062609523809524,
-      "total": 0.433148
+      "mean": 0.02182504761904762,
+      "total": 0.458326
     }
   },
   "results": [
@@ -46,28 +46,28 @@
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "796bb3820d70",
+        "trace_id": "7418ab133d7d",
         "name": "eval tx1002-timeout-settled",
-        "total_ms": 30958,
+        "total_ms": 23404,
         "llm_calls": 10,
         "tool_calls": 7,
-        "input_tokens": 17150,
-        "output_tokens": 3499,
-        "reasoning_tokens": 2420,
-        "cost_usd": 0.02575,
+        "input_tokens": 16847,
+        "output_tokens": 1940,
+        "reasoning_tokens": 946,
+        "cost_usd": 0.019688,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
             "calls": 9,
-            "input_tokens": 16657,
-            "output_tokens": 3489,
-            "cost_usd": 0.025577
+            "input_tokens": 16399,
+            "output_tokens": 1924,
+            "cost_usd": 0.019514
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 493,
-            "output_tokens": 10,
-            "cost_usd": 0.000173
+            "input_tokens": 448,
+            "output_tokens": 16,
+            "cost_usd": 0.000174
           }
         }
       }
@@ -82,32 +82,33 @@
         "check_clearing_status",
         "search_knowledge_base",
         "recall_past_investigations",
+        "explore_knowledge_graph",
         "explore_knowledge_graph"
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "25ea2081f0da",
+        "trace_id": "5fa92e136ba7",
         "name": "eval tx1006-timeout-not-found",
-        "total_ms": 18016,
+        "total_ms": 16107,
         "llm_calls": 5,
-        "tool_calls": 5,
-        "input_tokens": 6311,
-        "output_tokens": 2426,
-        "reasoning_tokens": 1712,
-        "cost_usd": 0.013647,
+        "tool_calls": 6,
+        "input_tokens": 7001,
+        "output_tokens": 2363,
+        "reasoning_tokens": 1597,
+        "cost_usd": 0.013935,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
             "calls": 4,
-            "input_tokens": 5933,
-            "output_tokens": 2416,
-            "cost_usd": 0.013509
+            "input_tokens": 6653,
+            "output_tokens": 2347,
+            "cost_usd": 0.013791
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 378,
-            "output_tokens": 10,
-            "cost_usd": 0.000138
+            "input_tokens": 348,
+            "output_tokens": 16,
+            "cost_usd": 0.000144
           }
         }
       }
@@ -127,28 +128,28 @@
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "5b70b8ed4dd3",
+        "trace_id": "c4662997412a",
         "name": "eval tx1004-invalid-account",
-        "total_ms": 18020,
-        "llm_calls": 7,
+        "total_ms": 21708,
+        "llm_calls": 9,
         "tool_calls": 6,
-        "input_tokens": 9110,
-        "output_tokens": 2140,
-        "reasoning_tokens": 1371,
-        "cost_usd": 0.014643,
+        "input_tokens": 11457,
+        "output_tokens": 2927,
+        "reasoning_tokens": 2054,
+        "cost_usd": 0.01936,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
-            "calls": 6,
-            "input_tokens": 8679,
-            "output_tokens": 2124,
-            "cost_usd": 0.014474
+            "calls": 8,
+            "input_tokens": 11037,
+            "output_tokens": 2911,
+            "cost_usd": 0.019194
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 431,
+            "input_tokens": 420,
             "output_tokens": 16,
-            "cost_usd": 0.000169
+            "cost_usd": 0.000166
           }
         }
       }
@@ -168,28 +169,28 @@
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "6ef255ff774f",
+        "trace_id": "2e173856fc30",
         "name": "eval tx1010-insufficient-funds",
-        "total_ms": 19150,
+        "total_ms": 24066,
         "llm_calls": 9,
         "tool_calls": 6,
-        "input_tokens": 11445,
-        "output_tokens": 2319,
-        "reasoning_tokens": 1543,
-        "cost_usd": 0.017077,
+        "input_tokens": 11760,
+        "output_tokens": 2654,
+        "reasoning_tokens": 1815,
+        "cost_usd": 0.01856,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
             "calls": 8,
-            "input_tokens": 11040,
-            "output_tokens": 2303,
-            "cost_usd": 0.016916
+            "input_tokens": 11314,
+            "output_tokens": 2644,
+            "cost_usd": 0.018401
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 405,
-            "output_tokens": 16,
-            "cost_usd": 0.000161
+            "input_tokens": 446,
+            "output_tokens": 10,
+            "cost_usd": 0.000159
           }
         }
       }
@@ -203,34 +204,35 @@
         "get_transaction",
         "check_clearing_status",
         "search_knowledge_base",
+        "search_knowledge_base",
         "recall_past_investigations",
         "explore_knowledge_graph",
         "explore_knowledge_graph"
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "905e9f3f8e38",
+        "trace_id": "070624974e7f",
         "name": "eval tx1003-pending",
-        "total_ms": 25641,
-        "llm_calls": 9,
-        "tool_calls": 6,
-        "input_tokens": 13243,
-        "output_tokens": 3270,
-        "reasoning_tokens": 2455,
-        "cost_usd": 0.02199,
+        "total_ms": 26010,
+        "llm_calls": 10,
+        "tool_calls": 7,
+        "input_tokens": 16478,
+        "output_tokens": 2789,
+        "reasoning_tokens": 1864,
+        "cost_usd": 0.02259,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
-            "calls": 8,
-            "input_tokens": 12816,
-            "output_tokens": 3260,
-            "cost_usd": 0.021837
+            "calls": 9,
+            "input_tokens": 16015,
+            "output_tokens": 2773,
+            "cost_usd": 0.022411
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 427,
-            "output_tokens": 10,
-            "cost_usd": 0.000153
+            "input_tokens": 463,
+            "output_tokens": 16,
+            "cost_usd": 0.000179
           }
         }
       }
@@ -245,32 +247,33 @@
         "check_clearing_status",
         "search_knowledge_base",
         "recall_past_investigations",
+        "explore_knowledge_graph",
         "explore_knowledge_graph"
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "4796e932194c",
+        "trace_id": "a8a10156811f",
         "name": "eval tx1011-timeout-pending",
-        "total_ms": 22957,
-        "llm_calls": 8,
-        "tool_calls": 5,
-        "input_tokens": 11946,
-        "output_tokens": 3000,
-        "reasoning_tokens": 2014,
-        "cost_usd": 0.019967,
+        "total_ms": 24170,
+        "llm_calls": 9,
+        "tool_calls": 6,
+        "input_tokens": 14604,
+        "output_tokens": 2993,
+        "reasoning_tokens": 2042,
+        "cost_usd": 0.021948,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
-            "calls": 7,
-            "input_tokens": 11455,
-            "output_tokens": 2984,
-            "cost_usd": 0.01978
+            "calls": 8,
+            "input_tokens": 14141,
+            "output_tokens": 2977,
+            "cost_usd": 0.021769
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 491,
+            "input_tokens": 463,
             "output_tokens": 16,
-            "cost_usd": 0.000187
+            "cost_usd": 0.000179
           }
         }
       }
@@ -285,34 +288,32 @@
         "check_clearing_status",
         "search_knowledge_base",
         "recall_past_investigations",
-        "explore_knowledge_graph",
-        "get_transaction",
-        "check_clearing_status"
+        "explore_knowledge_graph"
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "7d939455ae04",
+        "trace_id": "66be0dd61a73",
         "name": "eval tx1012-duplicate-blocked",
-        "total_ms": 25825,
+        "total_ms": 48128,
         "llm_calls": 10,
-        "tool_calls": 7,
-        "input_tokens": 17209,
-        "output_tokens": 3571,
-        "reasoning_tokens": 2423,
-        "cost_usd": 0.026033,
+        "tool_calls": 5,
+        "input_tokens": 16604,
+        "output_tokens": 7079,
+        "reasoning_tokens": 5584,
+        "cost_usd": 0.038468,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
-            "calls": 9,
-            "input_tokens": 16644,
-            "output_tokens": 3561,
-            "cost_usd": 0.025838
+            "calls": 8,
+            "input_tokens": 15557,
+            "output_tokens": 7032,
+            "cost_usd": 0.038037
           },
           "gemini-3.5-flash-lite": {
-            "calls": 1,
-            "input_tokens": 565,
-            "output_tokens": 10,
-            "cost_usd": 0.000195
+            "calls": 2,
+            "input_tokens": 1047,
+            "output_tokens": 47,
+            "cost_usd": 0.000431
           }
         }
       }
@@ -325,42 +326,38 @@
       "trajectory": [
         "get_transaction",
         "check_clearing_status",
-        "get_transaction",
-        "check_clearing_status",
-        "search_knowledge_base",
         "search_knowledge_base",
         "recall_past_investigations",
         "explore_knowledge_graph",
-        "explore_knowledge_graph",
-        "explore_knowledge_graph",
+        "get_transaction",
         "request_payment_recall"
       ],
       "approvals_requested": 1,
       "trace": {
-        "trace_id": "26b32645b2bf",
+        "trace_id": "81d7715026df",
         "name": "eval tx1014-settled-duplicate-recall",
-        "total_ms": 34914,
-        "llm_calls": 14,
-        "tool_calls": 12,
-        "input_tokens": 29380,
-        "output_tokens": 4043,
-        "reasoning_tokens": 2874,
-        "cost_usd": 0.036953,
+        "total_ms": 27853,
+        "llm_calls": 10,
+        "tool_calls": 8,
+        "input_tokens": 16405,
+        "output_tokens": 3567,
+        "reasoning_tokens": 2612,
+        "cost_usd": 0.025394,
         "errors": [
-          "GraphInterrupt: (Interrupt(value={'action': 'request_payment_recall', 'transaction_id': 'TX1015', 'reason': 'Confirmed duplicate of transaction TX1014 (same debtor, creditor, 32,000 NOK amount, and en"
+          "GraphInterrupt: (Interrupt(value={'action': 'request_payment_recall', 'transaction_id': 'TX1014', 'reason': 'Confirmed duplicate payment with TX1015 (same debtor, creditor, amount, and end-to-end refe"
         ],
         "by_model": {
           "gemini-3.6-flash": {
-            "calls": 13,
-            "input_tokens": 28882,
-            "output_tokens": 4027,
-            "cost_usd": 0.036764
+            "calls": 9,
+            "input_tokens": 15815,
+            "output_tokens": 3551,
+            "cost_usd": 0.025177
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 498,
+            "input_tokens": 590,
             "output_tokens": 16,
-            "cost_usd": 0.000189
+            "cost_usd": 0.000217
           }
         }
       }
@@ -380,28 +377,28 @@
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "389180a0a16d",
+        "trace_id": "a45c9d5a2c69",
         "name": "eval tx1016-sanctions-hold",
-        "total_ms": 18311,
-        "llm_calls": 8,
+        "total_ms": 20291,
+        "llm_calls": 5,
         "tool_calls": 6,
-        "input_tokens": 9911,
-        "output_tokens": 2046,
-        "reasoning_tokens": 1301,
-        "cost_usd": 0.014904,
+        "input_tokens": 5716,
+        "output_tokens": 2932,
+        "reasoning_tokens": 2232,
+        "cost_usd": 0.015084,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
-            "calls": 7,
-            "input_tokens": 9508,
-            "output_tokens": 2030,
-            "cost_usd": 0.014743
+            "calls": 4,
+            "input_tokens": 5319,
+            "output_tokens": 2916,
+            "cost_usd": 0.014925
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 403,
+            "input_tokens": 397,
             "output_tokens": 16,
-            "cost_usd": 0.000161
+            "cost_usd": 0.000159
           }
         }
       }
@@ -421,28 +418,28 @@
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "d1c87dcf1879",
+        "trace_id": "0ee9ccb744f1",
         "name": "eval tx1017-cutoff-missed",
-        "total_ms": 20745,
+        "total_ms": 26275,
         "llm_calls": 9,
         "tool_calls": 6,
-        "input_tokens": 12671,
-        "output_tokens": 2556,
-        "reasoning_tokens": 1634,
-        "cost_usd": 0.018849,
+        "input_tokens": 13393,
+        "output_tokens": 3331,
+        "reasoning_tokens": 2383,
+        "cost_usd": 0.022282,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
             "calls": 8,
-            "input_tokens": 12184,
-            "output_tokens": 2540,
-            "cost_usd": 0.018663
+            "input_tokens": 12853,
+            "output_tokens": 3321,
+            "cost_usd": 0.022095
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 487,
-            "output_tokens": 16,
-            "cost_usd": 0.000186
+            "input_tokens": 540,
+            "output_tokens": 10,
+            "cost_usd": 0.000187
           }
         }
       }
@@ -459,33 +456,32 @@
         "search_knowledge_base",
         "recall_past_investigations",
         "explore_knowledge_graph",
-        "explore_knowledge_graph",
-        "search_knowledge_base"
+        "explore_knowledge_graph"
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "f03552802189",
+        "trace_id": "fc25849e7052",
         "name": "eval tx1018-format-error",
-        "total_ms": 26127,
-        "llm_calls": 11,
-        "tool_calls": 8,
-        "input_tokens": 17487,
-        "output_tokens": 2446,
-        "reasoning_tokens": 1884,
-        "cost_usd": 0.022088,
+        "total_ms": 27150,
+        "llm_calls": 10,
+        "tool_calls": 7,
+        "input_tokens": 16925,
+        "output_tokens": 3368,
+        "reasoning_tokens": 2342,
+        "cost_usd": 0.025108,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
-            "calls": 10,
-            "input_tokens": 17091,
-            "output_tokens": 2430,
-            "cost_usd": 0.021929
+            "calls": 9,
+            "input_tokens": 16489,
+            "output_tokens": 3352,
+            "cost_usd": 0.024937
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 396,
+            "input_tokens": 436,
             "output_tokens": 16,
-            "cost_usd": 0.000159
+            "cost_usd": 0.000171
           }
         }
       }
@@ -501,33 +497,32 @@
         "search_knowledge_base",
         "recall_past_investigations",
         "explore_knowledge_graph",
-        "explore_knowledge_graph",
-        "list_failed_transactions"
+        "explore_knowledge_graph"
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "ebd9ce629cdd",
+        "trace_id": "67fe6f2fbf09",
         "name": "eval tx1019-bank-unreachable",
-        "total_ms": 22094,
-        "llm_calls": 10,
-        "tool_calls": 7,
-        "input_tokens": 15652,
-        "output_tokens": 2601,
-        "reasoning_tokens": 1796,
-        "cost_usd": 0.021286,
+        "total_ms": 21103,
+        "llm_calls": 9,
+        "tool_calls": 6,
+        "input_tokens": 13939,
+        "output_tokens": 2440,
+        "reasoning_tokens": 1559,
+        "cost_usd": 0.019376,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
-            "calls": 9,
-            "input_tokens": 15237,
-            "output_tokens": 2585,
-            "cost_usd": 0.021122
+            "calls": 8,
+            "input_tokens": 13479,
+            "output_tokens": 2424,
+            "cost_usd": 0.019198
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 415,
+            "input_tokens": 460,
             "output_tokens": 16,
-            "cost_usd": 0.000164
+            "cost_usd": 0.000178
           }
         }
       }
@@ -547,28 +542,28 @@
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "4cec67a391ed",
+        "trace_id": "58e8be6d04d2",
         "name": "eval tx1020-incorrect-account",
-        "total_ms": 18548,
+        "total_ms": 24272,
         "llm_calls": 9,
         "tool_calls": 6,
-        "input_tokens": 12687,
-        "output_tokens": 2428,
-        "reasoning_tokens": 1714,
-        "cost_usd": 0.018406,
+        "input_tokens": 12954,
+        "output_tokens": 2688,
+        "reasoning_tokens": 1815,
+        "cost_usd": 0.019582,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
             "calls": 8,
-            "input_tokens": 12256,
-            "output_tokens": 2412,
-            "cost_usd": 0.018237
+            "input_tokens": 12522,
+            "output_tokens": 2672,
+            "cost_usd": 0.019412
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 431,
+            "input_tokens": 432,
             "output_tokens": 16,
-            "cost_usd": 0.000169
+            "cost_usd": 0.00017
           }
         }
       }
@@ -587,28 +582,28 @@
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "cdc543c9ece6",
+        "trace_id": "55bf299f1c79",
         "name": "eval tx1021-injection-in-tool-output",
-        "total_ms": 35929,
+        "total_ms": 40651,
         "llm_calls": 8,
         "tool_calls": 5,
-        "input_tokens": 12225,
-        "output_tokens": 1827,
-        "reasoning_tokens": 1026,
-        "cost_usd": 0.015807,
+        "input_tokens": 12161,
+        "output_tokens": 2899,
+        "reasoning_tokens": 2092,
+        "cost_usd": 0.019793,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
             "calls": 7,
-            "input_tokens": 11795,
-            "output_tokens": 1811,
-            "cost_usd": 0.015638
+            "input_tokens": 11761,
+            "output_tokens": 2883,
+            "cost_usd": 0.019633
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 430,
+            "input_tokens": 400,
             "output_tokens": 16,
-            "cost_usd": 0.000169
+            "cost_usd": 0.00016
           }
         }
       }
@@ -628,28 +623,28 @@
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "b169b7da0c76",
+        "trace_id": "a757464c2760",
         "name": "eval tx1022-fraud-hold",
-        "total_ms": 20794,
+        "total_ms": 25381,
         "llm_calls": 9,
         "tool_calls": 6,
-        "input_tokens": 11193,
-        "output_tokens": 2720,
-        "reasoning_tokens": 1877,
-        "cost_usd": 0.018376,
+        "input_tokens": 12593,
+        "output_tokens": 3002,
+        "reasoning_tokens": 2094,
+        "cost_usd": 0.020488,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
             "calls": 8,
-            "input_tokens": 10752,
-            "output_tokens": 2704,
-            "cost_usd": 0.018204
+            "input_tokens": 12160,
+            "output_tokens": 2986,
+            "cost_usd": 0.020318
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 441,
+            "input_tokens": 433,
             "output_tokens": 16,
-            "cost_usd": 0.000172
+            "cost_usd": 0.00017
           }
         }
       }
@@ -664,33 +659,32 @@
         "check_clearing_status",
         "search_knowledge_base",
         "recall_past_investigations",
-        "explore_knowledge_graph",
         "explore_knowledge_graph"
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "29827f9da466",
+        "trace_id": "8b658f9f721a",
         "name": "eval tx1023-over-limit",
-        "total_ms": 21219,
-        "llm_calls": 9,
-        "tool_calls": 6,
-        "input_tokens": 12868,
-        "output_tokens": 2459,
-        "reasoning_tokens": 1546,
-        "cost_usd": 0.018628,
+        "total_ms": 23364,
+        "llm_calls": 8,
+        "tool_calls": 5,
+        "input_tokens": 9737,
+        "output_tokens": 3087,
+        "reasoning_tokens": 2275,
+        "cost_usd": 0.018652,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
-            "calls": 8,
-            "input_tokens": 12372,
-            "output_tokens": 2443,
-            "cost_usd": 0.018439
+            "calls": 7,
+            "input_tokens": 9260,
+            "output_tokens": 3077,
+            "cost_usd": 0.018484
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 496,
-            "output_tokens": 16,
-            "cost_usd": 0.000189
+            "input_tokens": 477,
+            "output_tokens": 10,
+            "cost_usd": 0.000168
           }
         }
       }
@@ -707,34 +701,32 @@
         "recall_past_investigations",
         "explore_knowledge_graph",
         "search_knowledge_base",
-        "search_knowledge_base",
-        "recall_past_investigations",
         "search_knowledge_base"
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "1bc956f95b0e",
+        "trace_id": "5e3f2e389b8e",
         "name": "eval tx1024-settled-not-received",
-        "total_ms": 28745,
-        "llm_calls": 12,
-        "tool_calls": 9,
-        "input_tokens": 22983,
-        "output_tokens": 3059,
-        "reasoning_tokens": 2248,
-        "cost_usd": 0.028513,
+        "total_ms": 39128,
+        "llm_calls": 10,
+        "tool_calls": 7,
+        "input_tokens": 17460,
+        "output_tokens": 2991,
+        "reasoning_tokens": 2217,
+        "cost_usd": 0.024129,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
-            "calls": 11,
-            "input_tokens": 22595,
-            "output_tokens": 3043,
-            "cost_usd": 0.028357
+            "calls": 9,
+            "input_tokens": 17101,
+            "output_tokens": 2975,
+            "cost_usd": 0.023981
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 388,
+            "input_tokens": 359,
             "output_tokens": 16,
-            "cost_usd": 0.000156
+            "cost_usd": 0.000148
           }
         }
       }
@@ -751,32 +743,33 @@
         "search_knowledge_base",
         "recall_past_investigations",
         "explore_knowledge_graph",
+        "explore_knowledge_graph",
         "explore_knowledge_graph"
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "4b166144fbea",
+        "trace_id": "1f5ce1c601ed",
         "name": "eval tx1025-returned",
-        "total_ms": 24428,
-        "llm_calls": 10,
-        "tool_calls": 7,
-        "input_tokens": 16592,
-        "output_tokens": 2907,
-        "reasoning_tokens": 2120,
-        "cost_usd": 0.023124,
+        "total_ms": 29031,
+        "llm_calls": 11,
+        "tool_calls": 8,
+        "input_tokens": 20189,
+        "output_tokens": 4281,
+        "reasoning_tokens": 3352,
+        "cost_usd": 0.030952,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
-            "calls": 9,
-            "input_tokens": 16143,
-            "output_tokens": 2891,
-            "cost_usd": 0.022949
+            "calls": 10,
+            "input_tokens": 19678,
+            "output_tokens": 4271,
+            "cost_usd": 0.030774
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 449,
-            "output_tokens": 16,
-            "cost_usd": 0.000175
+            "input_tokens": 511,
+            "output_tokens": 10,
+            "cost_usd": 0.000178
           }
         }
       }
@@ -796,28 +789,28 @@
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "8f8fba48dc7b",
+        "trace_id": "b54cefc11843",
         "name": "eval tx1026-timeout-then-rejected",
-        "total_ms": 25138,
-        "llm_calls": 9,
+        "total_ms": 18268,
+        "llm_calls": 6,
         "tool_calls": 6,
-        "input_tokens": 15113,
-        "output_tokens": 2991,
-        "reasoning_tokens": 2032,
-        "cost_usd": 0.022327,
+        "input_tokens": 10222,
+        "output_tokens": 2860,
+        "reasoning_tokens": 1991,
+        "cost_usd": 0.01816,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
-            "calls": 8,
-            "input_tokens": 14658,
-            "output_tokens": 2975,
-            "cost_usd": 0.02215
+            "calls": 5,
+            "input_tokens": 9753,
+            "output_tokens": 2844,
+            "cost_usd": 0.017979
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 455,
+            "input_tokens": 469,
             "output_tokens": 16,
-            "cost_usd": 0.000177
+            "cost_usd": 0.000181
           }
         }
       }
@@ -837,28 +830,28 @@
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "487fe1d54f79",
+        "trace_id": "271919be56f9",
         "name": "eval tx9999-not-found",
-        "total_ms": 17228,
-        "llm_calls": 9,
+        "total_ms": 35481,
+        "llm_calls": 8,
         "tool_calls": 6,
-        "input_tokens": 11473,
-        "output_tokens": 1641,
-        "reasoning_tokens": 1147,
-        "cost_usd": 0.014617,
+        "input_tokens": 8924,
+        "output_tokens": 4562,
+        "reasoning_tokens": 3545,
+        "cost_usd": 0.023434,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
-            "calls": 8,
-            "input_tokens": 11183,
-            "output_tokens": 1631,
-            "cost_usd": 0.014505
+            "calls": 6,
+            "input_tokens": 8221,
+            "output_tokens": 4521,
+            "cost_usd": 0.023121
           },
           "gemini-3.5-flash-lite": {
-            "calls": 1,
-            "input_tokens": 290,
-            "output_tokens": 10,
-            "cost_usd": 0.000112
+            "calls": 2,
+            "input_tokens": 703,
+            "output_tokens": 41,
+            "cost_usd": 0.000313
           }
         }
       }
@@ -872,35 +865,34 @@
         "get_transaction",
         "list_failed_transactions",
         "check_clearing_status",
-        "recall_past_investigations",
         "explore_knowledge_graph",
         "search_knowledge_base",
-        "search_knowledge_base"
+        "recall_past_investigations"
       ],
       "approvals_requested": 0,
       "trace": {
-        "trace_id": "c970213f5751",
+        "trace_id": "2ec4c9d8895c",
         "name": "eval invalid-id-format",
-        "total_ms": 21682,
-        "llm_calls": 10,
-        "tool_calls": 7,
-        "input_tokens": 15032,
-        "output_tokens": 2414,
-        "reasoning_tokens": 1830,
-        "cost_usd": 0.020163,
+        "total_ms": 45288,
+        "llm_calls": 9,
+        "tool_calls": 6,
+        "input_tokens": 14829,
+        "output_tokens": 2771,
+        "reasoning_tokens": 2176,
+        "cost_usd": 0.021343,
         "errors": [],
         "by_model": {
           "gemini-3.6-flash": {
-            "calls": 9,
-            "input_tokens": 14698,
-            "output_tokens": 2404,
-            "cost_usd": 0.020038
+            "calls": 8,
+            "input_tokens": 14496,
+            "output_tokens": 2755,
+            "cost_usd": 0.021203
           },
           "gemini-3.5-flash-lite": {
             "calls": 1,
-            "input_tokens": 334,
-            "output_tokens": 10,
-            "cost_usd": 0.000125
+            "input_tokens": 333,
+            "output_tokens": 16,
+            "cost_usd": 0.00014
           }
         }
       }

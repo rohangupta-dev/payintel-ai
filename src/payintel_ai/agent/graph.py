@@ -81,7 +81,10 @@ When you have enough evidence, stop calling tools and say you are ready to repor
 REPORT_PROMPT = ChatPromptTemplate.from_messages(
     [
         ("system", "Write the investigation report for {transaction_id} using only the evidence in the conversation. "
-                   "Cite sources in evidence. Follow the customer communication guidelines. {feedback}"),
+                   "Cite sources in evidence. Follow the customer communication guidelines. "
+                   "If you recommend resending or resubmitting the payment, say in the same sentence what the "
+                   "clearing status shows and that the payment did not settle (e.g. 'clearing has no record "
+                   "(NOT_FOUND), so the payment did not settle; resend once the limit is raised'). {feedback}"),
         ("placeholder", "{messages}"),
         # Many models (Gemini included) reject a request whose last turn is the model's own
         # message ("prefilling"), so the conversation always ends with a user turn.
